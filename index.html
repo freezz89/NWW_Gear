@@ -315,6 +315,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 .tg-auto{border-color:var(--jade);color:var(--jade)}.tg-full{border-color:var(--copper);color:var(--copper)}.tg-user{border-color:var(--fg);color:var(--fg)}
 .rset{display:flex;flex-direction:column;gap:8px;margin-top:6px}.rrow{line-height:2}.rrow .rk{display:inline-block;min-width:96px;font-weight:600}
 .bkBar{border:1px solid var(--jade);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:13px;line-height:1.7;background:var(--surface)}
+.plan{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px}.plan ol,.plan ul{margin:4px 0 2px 18px;padding:0}.plan li{margin:2px 0}.plan .chip{margin-right:4px}
 </style>
 
 <div class="wrap">
@@ -376,7 +377,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 <h4>五步上手</h4>
 <ol>
 <li><b>录装备</b>：点上面的「⇩ 官方面板一键导入」（最省事，导入前会让你先预览），或「📷 截图识别录入」，或去「装备库」页手动录。录进来的都放在库里。</li>
-<li><b>选存档</b>：下面一排页签就是你的「套」，一套＝一组心法＋套装＋8 件穿戴（比如「会心大外」「会心小外」）。页签右边的 <span class="k">3/8</span> 是这套已经穿了几件。</li>
+<li><b>选存档</b>：下面一排页签就是你的「套」，一套＝一组心法＋套装＋8 件穿戴（比如「会心大外」「会心小外」）。页签右边的 <span class="k">3/8</span> 是这套已经穿了几件。当前页签两边的 <b>◀ ▶</b> 调顺序：<b>排第一的是优先套</b>，库里的备用件先推给它。</li>
 <li><b>给每个部位挑一件</b>：下面 8 个格子，每格的下拉框从库里选。换的只是「指向」，库里的装备不会动。</li>
 <li><b>看每件的结论</b>：每张卡片最醒目的那一行就是答案（完美件 / 完美[转] / 合格件 / 过渡件 / 扔），旁边的星星是 0.5～3 星。下面有对照表。</li>
 <li><b>不用填面板</b>：面板是按基本盘 + 这套的装备、心法、套装、弓算出来的（「数据」页看每一层）。第一次去「数据」页的「角色设置」看一眼单人等级、武库、叠音对不对，之后换装备，右边「毕业率」会自动跟着变。</li>
@@ -387,9 +388,10 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 <tr><td><b>完美件</b>（3★）</td><td>胚对，5 条词条全是这套要的</td><td>留着，别动；还没承音就可以直接承音</td></tr>
 <tr><td><b>完美[转]</b></td><td>胚对、另外三条律都是满配要的，只差一条、而且正好在能转的位置（转律位没用过或就在那格）</td><td>照提示选方向把那一条转掉，转完就是满配，<b>转完再承音</b></td></tr>
 <tr><td><b>合格件</b></td><td>能用，但有一条废词条转不掉（或转律位已经用了）</td><td>先穿着，之后遇到更好的再换</td></tr>
-<tr><td><b>合格件·【别的小流派】</b></td><td>这套不行，但同系别的套合格</td><td>别丢！挂到那一套去</td></tr>
+<tr><td><b>合格件·【别的小流派】</b></td><td>这套不行，但你建的别的页签用得上</td><td>别丢！挂到那一套去</td></tr>
 <tr><td><b>过渡件</b></td><td>不理想，但库里没有更好的替代</td><td>先穿着/留着，继续刷新的</td></tr>
-<tr><td><b>扔</b></td><td>库里同部位有更好的，它也没有别人用得上的词条</td><td>可以删了（删除要点两次确认）</td></tr>
+<tr><td><b>备用</b>（装备库）</td><td>和某套现在穿的那件差不多好</td><td>先留着，有更好的再扔</td></tr>
+<tr><td><b>扔</b></td><td>你建的页签都用不上：不到 2★，或不比那套穿着的好（结论后面写了是哪一种）</td><td>可以删了（删除要点两次确认）</td></tr>
 </table>
 <p style="margin:2px 0">星级：<b>3★</b> 5 条全中 · <b>2.5★</b> 1 条废但转律能转掉 · <b>2★</b> 1 条废转不掉 · <b>1.5★</b> 2 条废能转 1 条 · <b>1★</b> 废太多，建议重开 · <b>0.5★</b> 胚完全不是这套要的。金框＝这套的合格件，蓝框＝别的套合格。</p>
 <h4>几个必须记住的规矩</h4>
@@ -402,8 +404,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 </ul>
 <h4>右边几个面板</h4>
 <ul>
-<li><b>毕业率</b>：满配 40 格，每格取你身上同类词条里最好的「数值 ÷ 原装满值」，再取平均；及格 75% / 毕业 85% / 机甲 95%（全套承音满最高 94%）。下面是精准/会心/会意和毕业线的差距。</li>
-<li><b>满配词条对比</b>：全套 40 个格子里，每种词条「现在有几条 / 要几条」。</li>
+<li><b>毕业率</b>：满配 40 格，每格取你身上同类词条里最好的「数值 ÷ 原装满值」，再取平均；及格 75% / 毕业 85% / 机甲 94%（全套承音满就是 94%）。下面是精准/会心/会意和毕业线的差距，再下面是每种词条「现在几条 / 满配几条 / 差几条」。</li>
 </ul>
 <p class="hint" style="margin:6px 0 0">顶部的「参考流派/参考毕业面板」只是拿来<b>看表</b>，不会改你的存档。想真的用另一套，用页签旁边的「＋新增存档」。</p></div></details>
 
@@ -414,7 +415,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 
 <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:14px 2px 5px">
   <b style="font-size:14px">装备存档</b>
-  <span class="hint">一套 = 武学 + 心法 + 套装 + 8 件穿戴（新建时按小流派自动填好，自己再改）。各套互不影响；装备库是共用的，删套不动装备。</span>
+  
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="loNewBox" style="display:none"></div>
@@ -444,7 +445,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 
 <div class="main">
   <section>
-    <div class="sec"><h2>这套穿什么<span class="sub">从库里选，换的是指向，库不动</span></h2><span class="entryBtns"><button class="p" data-go="imp">⇩ 一键导入身上装备</button><button data-go="ocr">📷 截图录入</button></span><span class="msg" id="eqMsg"></span></div>
+    <div class="sec"><h2>这套穿什么</h2><span class="entryBtns"><button class="p" data-go="imp">⇩ 一键导入身上装备</button><button data-go="ocr">📷 截图录入</button></span><span class="msg" id="eqMsg"></span></div>
     <div class="slots" id="slots"></div>
   </section>
   <aside style="display:flex;flex-direction:column;gap:14px">
@@ -542,7 +543,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v267';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v273';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -1154,7 +1155,7 @@ function dySkills(t){const s0=sc(),sid=Object.keys(SCH).find(k=>SCH[k]===s0),art
   if(t!=='skill'&&t!=='skill2')return [];
   const a=arts[t==='skill2'?1:0];
   return mine.filter(n=>{const h=n.split('·')[0];return h===a||(t==='skill'&&DYCOMBO[h])})}
-const dnOpts=(t,cur)=>'<option value="">（哪个技能：没选）</option>'+dySkills(t).map(n=>`<option value="${n}"${n===cur?' selected':''}>${n}</option>`).join('');
+const dnOpts=(t,cur)=>'<option value="">（哪个技能：没选）</option>'+(cur&&!dySkills(t).includes(cur)?`<option value="${esc(cur)}" selected>${esc(cur)}（别的流派）</option>`:'')+dySkills(t).map(n=>`<option value="${n}"${n===cur?' selected':''}>${n}</option>`).join('');
 function dyOpts(k){const s=sc();
   return ATKSLOT.has(k)?{none:'（未定音）',extPen:'外功穿透 7.7~12.8',defRes:'外功抗性 7.7~12.8（不计）',wxPen:'无相穿透 9.1~15.2（算进属攻穿透）',selfPen:'属攻穿透（不计）'}
     :{none:'（未定音）',skill:s.w1+'武学·护盾/蓄力/特殊技 4.2~7%',skill2:s.w2+'武学·同上'+(s.u2?'':'（不计）')}}
@@ -1322,13 +1323,23 @@ function rateNeed(lk,slot,cand){return asTab(lk,()=>{const t=tg()||{},R3=['acc',
     return up.length&&!down.length&&g1>=g0-0.05?{up,Y0,Y1,t}:null}
   finally{if(old)L.equip[slot]=old;else delete L.equip[slot];tabClr(lk)}})}
 /* 从前往后逐套比；after = 从哪一套后面开始（顶下来的件用）；freeFrom = 当成已经不挂在这套 */
+/* v271（11-22 你选 C）：「好不好」按整套算 —— 把这件换进那套那一格，看满配 40 格凑齐几格、毕业率变多少（和「下一步做什么」同一套）。
+   多凑齐格数、毕业率没降 → 好；格数一样、毕业率涨超过 0.05% → 好；凑齐的格数变少 → 不算好；格数一样、差 ±0.05% 以内 → 差不多（备用）。仍要求这件在那套 ≥ 2★。 */
+function setScore(){const G=gradCalc();return {C:G.rows.reduce((a,r)=>a+Math.min(r.n,r.has+(r.subN||0)),0),pct:G.pct||0}}
+function setGain(lk,slot,cand){return asTab(lk,()=>{const L=LO();L.equip=L.equip||{};const eq=L.equip,had=slot in eq,old=eq[slot];
+  const a=setScore();eq[slot]=cand.id;let b;SIMG++;try{b=setScore()}finally{SIMG--;if(had)eq[slot]=old;else delete eq[slot]}
+  return {dC:b.C-a.C,dP:b.pct-a.pct}})}
+const gainOK=g=>!!g&&((g.dC>0&&g.dP>-0.05)||(g.dC===0&&g.dP>0.05));
+const gainSame=g=>!!g&&g.dC===0&&Math.abs(g.dP)<=0.05;
+const gainTxt=g=>(g.dC?(g.dC>0?'凑齐 +':'少凑齐 ')+Math.abs(g.dC)+' 格，':'凑齐格数不变，')+'毕业率 '+(g.dP>=0?'+':'−')+fmt(Math.abs(g.dP),1)+'%';
 function fitCascade(it,after,freeFrom){const p=P(),tabs=loList(),wt=wornTabs(it.id).filter(k=>k!==freeFrom);
   const armS=ARMSLOT.has(it.slot)&&wt.length?new Set(wt.map(loSch)):null;
   for(let i=after?tabs.findIndex(x=>x[0]===after)+1:0;i<tabs.length;i++){const [lk,ln]=tabs[i],L=(p.lo||{})[lk];if(!L||wt.includes(lk))continue;
     if(armS&&!armS.has(loSch(lk)))continue;
     const me=tabRank(it,lk);if(!me||me.star<2)continue;
     const there=byId((L.equip||{})[me.slot]),tr=there&&there.id!==it.id?tabRank(there,lk):null;
-    if(beatsR(me,tr))return {lk,ln,slot:me.slot,star:me.star,q:me.q,there:tr?there:null,tr,why:'better'};
+    const g=setGain(lk,me.slot,it);
+    if(gainOK(g))return {lk,ln,slot:me.slot,star:me.star,q:me.q,there:tr?there:null,tr,why:'better',g};
     if(tr&&tr.star>=2.5){const rn=rateNeed(lk,me.slot,it);if(rn)return {lk,ln,slot:me.slot,star:me.star,q:me.q,there,tr,why:'rate',rn}}}
   return null}
 const RN3={acc:'精准',crit:'会心',intent:'会意'};
@@ -1339,7 +1350,7 @@ function dyHint(it){if(!it||!ARMSLOT.has(it.slot)||!it.dy||!it.dy.n)return '';
   if(mine.includes(art)||mine.includes(art0))return '';
   const tabs=loList().map(x=>x[0]),me=tabs.indexOf(P().active);
   if(wornTabs(it.id).some(k=>tabs.indexOf(k)<me&&(WXSCH[loSch(k)]||[]).some(a=>a===art||a===art0)))return '';
-  return `<div class="adv soft"><b>定音</b> 是 ${esc(art0)} 的（${esc(it.dy.n)}），这套用不到 —— 挂在这套要重调成 ${esc(mine.join(' / '))} 的定音</div>`}
+  return `<div class="adv soft"><b>定音</b> 是 ${esc(art0)} 的${it.dy.n!==art0?'（'+esc(it.dy.n)+'）':''}，这套用不到 —— 挂在这套要重调成 ${esc(mine.join(' / '))} 的定音</div>`}
 /* 这件能拿去同系哪些流派/小流派毕业？
    伞、扇这种通用武器很常见（牵丝玉和牵丝霖都用伞+扇），洗着洗着就洗出另一边的毕业件。 */
 /* 能不能拿这件去对照另一个流派？——【只比同系】
@@ -1521,15 +1532,17 @@ const cyGain=(it,vi)=>({fix:gradeOf(it,vi).star,q:compOf(it,vi)*TIERCAP.cy});
 const GROW_WARN=0.08;
 function growAdvice(it){
   if(!LOCKED(it.st))return '';
-  const g=growOf(it);if(!g.length)return '';
+  /* v272（用户 2026-11-22）：多出来 / 废 / 用不上的词条不提醒培养 —— 养了也不涨，用户紫装只养用得上的词条 */
+  const WZ=new Set();try{setBudget(tgtVar()).waste.forEach(x=>{if(x.id===it.id)WZ.add(x.i)})}catch(e){}
+  const g=growOf(it).filter(x=>!WZ.has(x.i));if(!g.length)return '';
   const tot=it.affixes.filter(a=>a.t&&a.t!=='none').length;
   const far=g.filter(x=>x.c>0&&(x.c-x.v)/x.c>=GROW_WARN)
              .sort((a,b)=>(b.c-b.v)/b.c-(a.c-a.v)/a.c);
-  const li=x=>esc(afName(it.affixes[x.i]||{t:x.t}))+' '+fmt(x.v,x.c>500?0:1)+'→'+fmt(x.c,x.c>500?0:1)
-    +'（差 '+Math.round((x.c-x.v)/x.c*100)+'%）';
+  const li=x=>esc(afName(it.affixes[x.i]||{t:x.t}))+' 差 '+Math.round((x.c-x.v)/x.c*100)+'%';
+  const liF=x=>afName(it.affixes[x.i]||{t:x.t})+' '+fmt(x.v,x.c>500?0:1)+'→'+fmt(x.c,x.c>500?0:1);
   const full=x=>li(x);
   if(far.length)
-    return `<div class="adv no"><b>培养未满</b>：${far.length} 条离上限差 8% 以上（${far.slice(0,3).map(li).join('、')}）</div>`;
+    return `<div class="adv no" title="${esc(far.map(liF).join('；'))}"><b>培养未满</b> ${far.length} 条：${far.slice(0,3).map(li).join('、')}</div>`;
   return `<div class="adv soft"><b>培养未满</b>：${g.length} 条还没培养到上限</div>`}
 /* 96阶原生 → 可以承音升到100阶。转律必须在承音之前做完 */
 function cyAdvice(k,it){
@@ -1926,8 +1939,8 @@ function xsAdvice(it){
     if(v&&v.k==='alt'){
       const more=pass.slice(2);
       return more.length?`<div class="adv alt"><span class="hint">对 ${more.map(x=>esc(x.n)).join('、')} 也合格</span></div>`:''}
-    return `<div class="adv soft"><b>通用</b> 这件对 ${pass.slice(0,3).map(x=>esc(x.n)).join('、')} 也是合格件`
-      +`<span class="hint"> · 同系通用</span></div>`}
+    return `<div class="adv soft"><b>通用</b> 这件在 ${pass.slice(0,3).map(x=>esc(x.n)).join('、')} 也是合格件`
+      +(pass.some(x=>x.sid&&x.sid!==sc().id)?`<span class="hint"> · 同一系的流派，装备能直接共用</span>`:'')+`</div>`}
   /* 「对另一套更合适」：用星级说话，并且直接给出该怎么做，
      不要再抛「3/4」这种没人看得懂的中间量（用户 2026-10-28 指出）。 */
   const near=list.filter(x=>x.q.peiOK&&!x.q.missHard&&x.q.hit.length>=3);
@@ -1949,7 +1962,7 @@ function xsAdvice(it){
 function verdictOf(it){const v=verdictOf0(it);if(!v)return v;
   const np=npNow(),other=np==='pvp'?'boss':'pvp';
   if((it.slot==='tui'||it.slot==='shou')&&it.affixes.some((a,i)=>i>0&&a&&a.t===other))
-    return {...v,why:(v.why?v.why+'；':'')+'带的是'+TN(other)+'（神力开出哪个不可控，照样算对），开到'+TN(np)+'的再比较要不要换'};
+    return {...v,why:(v.why&&v.why!=='和满配长相一模一样'?v.why+'；':'')+'神力开的是'+TN(other)+'，照样算对；开到'+TN(np)+'的再比较'};
   return v}
 function verdictOf0(it){
   /* 一张卡只回答一句：完美件 / 等转律 / 合格件 / 合格件·【流派·小流派】 / 过渡件 / 扔
@@ -1959,6 +1972,8 @@ function verdictOf0(it){
   const lk=LOCKED(it.st),cy96=it.st==='96';
   const im=idealMatch(it,vi);
   if(im&&im.exact)return {k:'keep',n:'完美件',why:(im.swaps&&im.swaps.length?im.swaps.map(w=>'律'+w.pos+' '+TN(w.t)+' 顶了满配的 '+TN(im.raw[w.for]||w.for)+'（'+TN(im.raw[w.for]||w.for)+(w.half?' 别件已经带了，全套条数刚好）':' 去别件补）')).join('；'):'和满配长相一模一样')+(cy96?'，可以直接承音':'')};
+  if(im&&im.one&&!SIMG&&!PLANBUSY&&wornTabs(it.id).includes(P().active)){const r=planGet(),h=r&&r.holds.find(h=>h.src&&h.src.id===it.id);
+    if(h)return {k:'wait',n:'完美[转]',why:`有 ${h.txt.split('、').length} 个不错的转律位：${h.txt}，先留着，等别的件定了再选`}}
   if(im&&im.one){const dr=zlDir(it.slot,im.one.to);return {k:'wait',n:'完美[转]',why:`律${im.one.pos} ${afName(it.affixes[im.one.pos]||{})}${im.over&&im.over.includes(im.one.pos)?'（全套 '+afName(it.affixes[im.one.pos]||{})+' 已经够 '+(acctOf(vi).Wc[cT(im.one.from)]||0)+' 条，这条多出来）':''} → ${TN(im.one.to)}${dr?'（'+dr+'）':''}，转完就是满配`+(cy96?'；转完再承音':'')}}
   const movable=rerollMovable(q.I);
   const alt=qcAlt(it),ap=alt.filter(x=>x.q.pass);
@@ -1968,17 +1983,17 @@ function verdictOf0(it){
   const act=()=>`缺 ${fixD()}，把律${q.I.pos} ${afName(it.affixes[q.I.pos]||{})} 转掉`+(cy96?'；转完再承音':'');
   // 缺什么（转律救不了的）：神力、胚
   const lackOf=()=>{const a=[];
-    if(q.missHard.length)a.push('缺 '+q.missHard.map(t=>TN(t)).join('、'));
+    if(q.missHard.length)a.push('缺 '+q.missHard.map(t=>TN(t)).join('、')+'（转律转不出，要开出来就带）');
     /* v263：胚是「满配也要、只是不在这一格」的（peiSoft）不算胚不对 —— 下面胚建议那块会写「是垫的」。
        以前肉坦靠 same 把气血/体/御/外防折成一种，看不出来；折算拿掉后这句才露出来。 */
-    if(!q.peiOK&&!q.peiSoft&&q.peiWant!=='none')a.push(`胚不对（是 ${TN(q.myPei)}，要 ${TN(q.peiWant)}）`);
+    if(!q.peiOK&&!q.peiSoft&&q.peiWant!=='none')a.push(`胚不对（是 ${TN(q.myPei)}，要 ${TN(q.peiWant)}；胚改不了）`);
     return a.join('；')};
   /* v255（审查 #32）：2 条以上废词条、能转掉 1 条时，说清楚哪条能转、哪条永久卡住（总档 7.1⑤） */
   const stuckText=()=>{if(!q.bad.length)return '';
     if(!lk&&movable&&q.bad.length>1&&q.I.pos!=null){const rest=q.bad.filter(i=>i!==q.I.pos);
       return `律${q.I.pos} ${afName(it.affixes[q.I.pos]||{})} 能转${q.fixTo.length?'成 '+fixD():''}，但 ${rest.map(i=>'律'+i+' '+afName(it.affixes[i])).join('、')} 永久卡住（一件只能转一格）`}
     return `废词条 ${q.bad.map(i=>'律'+i+' '+afName(it.affixes[i])).join('、')} 转不掉`};
-  const tmpWhy=tail=>{const l=lackOf(),w=l||stuckText()||'数值还差';return w+(l?'，不够转律':'')+'，'+tail};
+  const tmpWhy=tail=>{const l=lackOf(),w=l||stuckText()||'数值还差';return w+'，'+tail};
   if(q.pass&&q.capBlk&&q.capBlk.length){
     const c=q.capBlk[0];
     return {k:'keep2',n:'合格件',why:`缺 ${TN(c.t)}，${lk?'已承音，转律锁死':'转律池转不出来'}，全套 ${TN(c.t)} 最多 ${c.reach}/${c.want}`}}
@@ -1998,7 +2013,7 @@ function verdictOf0(it){
     const I=q.I,how=lk?'承音锁死':I.state==='busy'?`转律位已用在律${I.zl}`
       :I.blockedPool&&I.blockedPool.length?`全套缺的 ${I.blockedPool.map(TN).join('、')} 转律转不出`
       :I.blockedOwn&&I.blockedOwn.length?`全套缺的 ${I.blockedOwn.map(TN).join('、')} 这件律里已经有了`:'转律补不上';
-    return {k:'keep2',n:'合格件',why:`律${b} ${afName(it.affixes[b])} 多出来，${how}${m?'，少 1 条 '+TN(m):''}`}}
+    return {k:'keep2',n:'合格件',why:`律${b} ${afName(it.affixes[b])} ${okTypes(vi).has(it.affixes[b].t)?'多出来':'用不上'}，${how}${m?'，少 1 条 '+TN(m):''}`}}
   /* v255（审查 #32）：以前「2 条以上废词条、转掉 1 条后还有 3 条有用」也叫合格件 —— 和总档 7.1⑤（只能转 1 条，其余永久卡住 → 考虑重开）、7.5 矛盾，拿掉；
      这种件往下走：同部位最好的叫过渡件，有更好的就换 / 扔 */
   // 别的流派/小流派那边是合格件 → 直接标出来，不叫扔
@@ -2019,10 +2034,14 @@ function verdictOf0(it){
   // 在穿，而且库里同部位没有验货能过的 → 过渡件，不是垃圾
   const myStar=gradeOf(it,vi).star;
   const pendOf=x=>{const r=qcOf(x,vi);return r&&!LOCKED(x.st)&&r.fixTo.length&&rerollMovable(r.I)};
-  const better=sib.filter(x=>{const r=qcOf(x,vi);return r&&(r.pass||(gradeOf(x,vi).star>=myStar||pendOf(x))&&qOf(x,vi)>qOf(it,vi)+0.02)})
+  /* v271（11-22 你选 C）：穿在当前这套的件，「换上 X」按整套算（换上去凑齐几格、毕业率），X 至少 2★ */
+  const inTab=(LO().equip||{})[it.slot]===it.id;let bG=null;
+  const better=inTab?(()=>{const cs=sib.filter(x=>wpOK(x)&&gradeOf(x,vi).star>=2).map(x=>({x,g:setGain(P().active,it.slot,x)})).filter(o=>gainOK(o.g))
+      .sort((a,b)=>b.g.dC-a.g.dC||b.g.dP-a.g.dP);if(cs[0])bG=cs[0].g;return cs[0]&&cs[0].x})()
+    :sib.filter(x=>{const r=qcOf(x,vi);return r&&(r.pass||(gradeOf(x,vi).star>=myStar||pendOf(x))&&qOf(x,vi)>qOf(it,vi)+0.02)})
     .sort((a,b)=>qOf(b,vi)-qOf(a,vi))[0];
   if(wear0&&!better)return {k:'tmp',n:'过渡件',why:tmpWhy('先穿着')};
-  if(wear0)return {k:'tmp',n:`换上 ${tagOf(better)}`,why:`成色 ${pct(qOf(better,vi))} 对 ${pct(qOf(it,vi))}`+(pendOf(better)?`；等 ${tagOf(better)} 转出 ${qcOf(better,vi).fixTo.slice(0,3).map(t=>TN(t)).join('/')}`:'')};
+  if(wear0)return {k:'tmp',n:`换上 ${tagOf(better)}`,why:(bG?gainTxt(bG):`成色 ${pct(qOf(better,vi))} 对 ${pct(qOf(it,vi))}`)+(pendOf(better)?`；等 ${tagOf(better)} 转出 ${qcOf(better,vi).fixTo.slice(0,3).map(t=>TN(t)).join('/')}`:'')};
   // 没在穿。但「这个部位最好的一件」永远不能叫人扔 —— 没有替代品的时候扔了就是净损失
   if(!better){const on=byId((LO().equip||{})[it.slot]);
     return on&&on.id!==it.id
@@ -2112,17 +2131,30 @@ function qOf(it,vi){if(!it)return 0;
 const pct=x=>Math.round(x*100)+'%';
 /* 备用件：该给哪套 + 转律后给哪套 */
 /* 没穿上的件：适合哪个存档？没有就看同系流派；只在 ≥2★ 且比那边现有的好才推荐，否则扔（用户 2026-11-06） */
-function libFit(it){const r=fitCascade(it);if(!r)return {k:'drop'};
+/* v268（11-22 你定 B3 / B4）：没地方推时，找出最合适的那套，说清楚为什么不推；和那套穿着的一样好（同星、成色差 ≤2%）叫「备用」，不叫扔 */
+function fitBest(it){const p=P(),wt=wornTabs(it.id),armS=ARMSLOT.has(it.slot)&&wt.length?new Set(wt.map(loSch)):null;let best=null;
+  for(const [lk,ln] of loList()){const L=(p.lo||{})[lk];if(!L||wt.includes(lk))continue;if(armS&&!armS.has(loSch(lk)))continue;
+    const me=tabRank(it,lk);if(!me)continue;const there=byId((L.equip||{})[me.slot]),tr=there&&there.id!==it.id?tabRank(there,lk):null;
+    const g=me.star>=2?setGain(lk,me.slot,it):null,c={lk,ln,me,there:tr?there:null,tr,g};
+    if(!best||(g&&!best.g)||(g&&best.g&&(g.dC>best.g.dC||(g.dC===best.g.dC&&g.dP>best.g.dP)))||(!g&&!best.g&&me.star>best.me.star))best=c}
+  return best}
+function libFit(it){const r=fitCascade(it);if(!r){const b=fitBest(it);
+    return {k:b&&b.tr&&gainSame(b.g)?'same':'drop',b}}
   const next=r.there?fitCascade(r.there,r.lk,r.lk):null;   // ⑤ 被顶下来的那件接着往后比
-  return {k:'lo',lo:[{lk:r.lk,ln:r.ln,slot:r.slot,star:r.star,there:r.there,tr:r.tr,q1:r.q,why:r.why,rn:r.rn}],next}}
-const fitShort=f=>f.k==='drop'?'·扔':'·适合';
+  return {k:'lo',lo:[{lk:r.lk,ln:r.ln,slot:r.slot,star:r.star,there:r.there,tr:r.tr,q1:r.q,why:r.why,rn:r.rn,g:r.g}],next}}
+const fitShort=f=>f.k==='drop'?'·扔':f.k==='same'?'·备用':'·适合';
 function fitLine(it,f){
   if(f.k==='lo'){const x=f.lo[0];
     return `<div class="adv go vd"><b>适合 ${esc(x.ln)}</b>`
-      +`<span class="hint"> · ${x.star}/3★`+(x.why==='rate'?`，补三率：${rnTxt(x.rn)}`:'')+(x.there?`，顶掉 ${esc(tagOf(x.there))}（${x.tr.star}/3★）`:'，那边空着')+`</span> `
+      +`<span class="hint"> · ${x.star}/3★`+(x.g?'，'+gainTxt(x.g):'')+(x.why==='rate'?`，补三率：${rnTxt(x.rn)}`:'')+(x.there?`，顶掉 ${esc(tagOf(x.there))}（${x.tr.star}/3★）`:'，那边空着')+`</span> `
       +`<button class="mini" data-mv2="${it.id}|${x.lk}|${x.slot}">挂到${esc(x.ln)}</button>`
       +(f.next?`<br><span class="hint">顶下来的 ${esc(tagOf(x.there))} 可以给 <b>${esc(f.next.ln)}</b>（${f.next.star}/3★${f.next.there?`，顶掉 ${esc(tagOf(f.next.there))}`:'，那边空着'}）</span>`:'')+`</div>`}
-  return `<div class="adv no vd"><b>扔</b><span class="hint"> · 你建的页签都用不上（都不到 2★，或不比那套现在穿的好）</span></div>`}
+  const b=f.b;
+  if(f.k==='same')return `<div class="adv soft vd"><b>备用</b><span class="hint"> · 和 ${esc(b.ln)} 穿着的 ${esc(tagOf(b.there))} 差不多（换上去${esc(gainTxt(b.g))}），先留着；有更好的再扔</span></div>`;
+  const why=!b?'你建的页签都用不上'
+    :b.me.star<2||!b.g?`最合适的 ${esc(b.ln)} 也只有 ${b.me.star}/3★（不到 2★）`
+    :`最合适的 ${esc(b.ln)}：换掉穿着的 ${esc(b.there?tagOf(b.there):'')}，${esc(gainTxt(b.g))}`;
+  return `<div class="adv no vd"><b>扔</b><span class="hint"> · ${why}</span></div>`}
 function libAdvice(it){
   const p=P(),out=[];
   const rows=loList().map(([lk,ln])=>{const L=(p.lo||{})[lk];if(!L)return null;
@@ -2263,8 +2295,9 @@ function drawSets(){
   const bad=curVar()<0?LO().vn:null;
   $('xfTip').innerHTML=bad?`<b style="color:var(--bad)">这个存档记的小流派是「${esc(bad)}」，不属于当前流派 ${esc(sc().n)} —— 请在上面重选小流派</b>`
     :esc(v.note||(v.own?'这组心法是你自己定的':'这组是毕业套记录过的组合'));
-  $('setNotes').innerHTML=['a','d','b'].map(f=>{const S=SETS[cs[f]];return S&&S.d?`<span><b>${esc(S.n)}</b> ${esc(S.d)}${setLvTxt(cs[f])}</span>`:''}).filter(Boolean).join('');
-  $('xfNotes').innerHTML=[0,1,2,3].map(i=>xf[i]?`<span><b>${esc(xf[i])}</b> ${esc(xfText(xf[i]).replace(/\s*\[金\]/,''))}</span>`:'').filter(Boolean).join('');
+  {const sn=['a','d','b'].map(f=>{const S=SETS[cs[f]];return S&&S.d?`<span><b>${esc(S.n)}</b> ${esc(S.d)}${setLvTxt(cs[f]).replace(/（\d+ 级）$/,'')}</span>`:''}).filter(Boolean);
+   $('setNotes').innerHTML=sn.join('')+(sn.length?`<span class="hint">（按 ${curLv()} 级）</span>`:'')}
+  $('xfNotes').innerHTML='';  // v269（C1）：下拉框里已经写了数值，不再整行重复
   $('np').value=L.np||'boss';$('npTxt').textContent=($('np').value==='boss')?'首领增伤':'玩家增效';$('npBtn').textContent=($('np').value==='boss')?'改成玩家增效':'改成首领增伤';
 }
 function drawGrad(){
@@ -2287,17 +2320,94 @@ function drawGrad(){
     const g=gradeOf(it),N=nextTier(it.st);
     if(N&&N<=Lt&&!LOCKED(it.st)&&g.star>=2.5)cy2.push(`${esc(tagOf(it))}（${g.star}★）`);
     else if(g.star<2.5&&!LOCKED(it.st))mk2.push(`${esc(tagOf(it))}（${g.star}★）`)});
-  const lines=[(cy2.length?`<b>可承音</b>：${cy2.join('、')}`:''),(mk2.length?`<b>找新件</b>：${mk2.join('、')}`:'')].filter(Boolean);
-  $('flow').innerHTML=lines.join('　·　')+(lines.length?'<span class="hint">　（怎么转、为什么，看下面装备卡片）</span><br>':'')+dyLine(t,s);
+  const lines=[(cy2.length?`<b>可承音</b>：${cy2.join('、')}`:'')].filter(Boolean);
+  $('flow').innerHTML=planBox()+lines.join('　·　')+(lines.length?'<br>':'')+dyLine(t,s);
 }
+
+/* ===== v270（11-22 你定）：「下一步做什么」清单 =====
+   只读：在当前这套上模拟每一步（换上库里的件 / 培养到上限 / 转律），先按「满配 40 格凑齐几格」排，同样多再按毕业率提升排；
+   一步一步往下挑（做完上一步再挑下一步），所以两件都转劲时不会重复算。
+   转律：转律位已定的照装备卡；没定的把「废 / 多」的格子都试一遍，两格以上都值得转 → 「先留着，等别的件定了再选」。
+   刷新件单独列：每个部位换成一件满配原装满值的，能补几格。不改验货、不改任何判定。 */
+function planSteps(maxN){
+  const L=LO(),st=String(lvData().tier),vi=curVarSafe(),eq0={...(L.equip||{})},n0=items.length,out=[],newP=[],holds=[];
+  const cl=it=>JSON.parse(JSON.stringify(it)),mySys=sc().sys;
+  const pre={};SLOTS.forEach(k=>{const it=byId(eq0[k]);if(it&&!LOCKED(it.st))pre[k]={q:qcOf(it,vi),im:idealMatch(it,vi)}});
+  const work={};SLOTS.forEach((k,i)=>{const it=byId(eq0[k]);if(it){const c=cl(it);c.id='__p'+i;c.__src=it.id;work[k]=c}});
+  const score=()=>{const G=gradCalc();return {C:G.rows.reduce((a,r)=>a+Math.min(r.n,r.has+(r.subN||0)),0),pct:G.pct||0,N:G.N,G}};
+  const mount=W=>{items.length=n0;L.equip={};SLOTS.forEach(k=>{if(W[k]){items.push(W[k]);L.equip[k]=W[k].id}})};
+  const evalW=W=>{mount(W);return score()};
+  const mkAf=t=>t==='selfMax'?{t:'atkMax',sy:mySys,v:+fullOf('selfMax',st)||0}:{t,v:+fullOf(t,st)||0};
+  const nm=a=>cT(a.t==='atkMax'&&a.sy===mySys?'selfMax':a.t);
+  /* v272：培养只养这套用得上的词条（多 / 废 / 用不上的不算）；紫装只有合格 / 完美件才养（用户 2026-11-22） */
+  const WS=(()=>{try{return setBudget(tgtVar()).waste}catch(e){return []}})(),preG={};
+  SLOTS.forEach(k=>{const it=byId(eq0[k]);if(!it)return;const v=verdictOf(it);
+    preG[k]={w:new Set(WS.filter(x=>x.id===it.id).map(x=>x.i)),zi:it.q==='p',ok:it.q!=='p'||!!(v&&/^(合格|完美)/.test(v.n))}});
+  const used={};let cur;
+  try{
+    cur=evalW(work);const base=cur;
+    for(let step=0;step<maxN;step++){
+      const cands=[];
+      SLOTS.forEach(k=>{const it=work[k],src=it&&it.__src&&byId(it.__src);
+        if(src&&pre[k]&&!LOCKED(it.st)&&!used['zl'+k]&&src.id===eq0[k]){const {q,im}=pre[k],fixed=src.zlk&&+src.zl>0;
+          const gapT=cur.G.rows.filter(r=>r.gap>0.05).map(r=>r.c);
+          const g=(k==='dao'||k==='qiang')?'wep':'gear',pool=new Set();Object.values(ZLSHAPE).forEach(sh=>sh[g].forEach(t=>pool.add(cT(t))));
+          const okPos=new Set([...((q&&q.bad)||[]),...(im&&im.one?[im.one.pos]:[])]);
+          const opts=[];
+          (fixed?[+src.zl]:[...okPos]).filter(i=>i>0&&okPos.has(i)&&it.affixes[i]).forEach(pos=>{let best=null;
+            gapT.filter(t=>pool.has(t)&&t!==nm(it.affixes[pos])&&![1,2,3,4].some(i=>i!==pos&&it.affixes[i]&&nm(it.affixes[i])===t)).forEach(t=>{
+              const c=cl(it);c.affixes[pos]=mkAf(t);const s2=evalW({...work,[k]:c}),dC=s2.C-cur.C,dP=s2.pct-cur.pct;
+              if((dC>0||dP>0.3)&&(!best||dC>best.dC||(dC===best.dC&&dP>best.dP)))best={pos,t,c,dC,dP}});
+            if(best)opts.push(best)});
+          const lab=o=>{const d=zlDir(k,o.t);return `律${o.pos} ${afName(src.affixes[o.pos])} → ${afName(o.c.affixes[o.pos])}`+(d?`（${d}）`:'')};
+          if(!fixed&&opts.length>=2){if(!holds.some(h=>h.k===k))holds.push({k,src,txt:opts.map(o=>lab(o)+`（${o.dC?'+'+o.dC+' 格，':''}+${fmt(o.dP,1)}%）`).join('、')})}
+          else opts.forEach(o=>cands.push({k,type:'转律',src,W:{...work,[k]:o.c},txt:`${tagOf(src)} ${lab(o)}`+(src.offNo&&!src.zlk?'（如果还没转过律）':''),key:'zl'+k}))}
+        const pg=src&&src.id===eq0[k]?preG[k]:null,grOK=pg?pg.ok:!(src&&src.q==='p');
+        if(it&&LOCKED(it.st)&&!used['gr'+k]&&grOK){const c=cl(it),nmL=[];c.affixes.forEach((a,i)=>{if(!a.t||a.t==='none'||(pg&&pg.w.has(i)))return;const cap=+capOf(a.t==='atkMax'?'selfMax':a.t,it.st)||0;if(cap&&a.v<cap-0.05){a.v=cap;nmL.push(afName(a))}});
+          if(nmL.length)cands.push({k,type:'培养',src,W:{...work,[k]:c},txt:`${src?tagOf(src):slotName(k)} 把 ${[...new Set(nmL)].join('、')} 养到上限`,key:'gr'+k})}
+        if(!used['sw'+k])items.slice(0,n0).filter(x=>x.slot===k&&x.pid===D.pid&&(!src||x.id!==src.id)&&wpOK(x)).forEach(x=>{const c=cl(x);c.id='__p'+SLOTS.indexOf(k);c.__src=x.id;
+          cands.push({k,type:'换上',src:x,W:{...work,[k]:c},txt:`${slotName(k)}：${tagOf(x)}`,key:'sw'+k})});
+      });
+      cands.forEach(c=>{const s2=evalW(c.W);c.dC=s2.C-cur.C;c.dP=s2.pct-cur.pct;c.s=s2});
+      const good=cands.filter(c=>gainOK(c)).sort((a,b)=>b.dC-a.dC||b.dP-a.dP);
+      if(!good.length)break;
+      const b=good[0];out.push({type:b.type,txt:b.txt,src:b.src,dC:b.dC,dP:b.dP,C:b.s.C,N:b.s.N,pct:b.s.pct});
+      Object.assign(work,b.W);used[b.key]=1;if(b.type==='换上')used['zl'+b.k]=1;cur=b.s}
+    const ideal=idealOf(vi);
+    SLOTS.forEach(k=>{const af=(ideal[k]||[]).map(t=>(!t||t==='none')?{t:'none',v:0}:mkAf(cT(t)));if(!af.length)return;
+      const s2=evalW({...work,[k]:{id:'__p'+SLOTS.indexOf(k),slot:k,st,affixes:af,pid:D.pid,fv:2}});
+      const src=work[k]&&work[k].__src&&byId(work[k].__src),q=src&&src.id===eq0[k]&&pre[k]?pre[k].q:null;
+      const zi=src&&src.id===eq0[k]&&preG[k]&&preG[k].zi&&!preG[k].ok;
+      newP.push({k,dC:s2.C-cur.C,dP:s2.pct-cur.pct,why:zi?'紫装，换金装时再说':q&&q.missHard&&q.missHard.length?'缺 '+q.missHard.map(TN).join('、')+'（转律转不出）':(q&&!q.peiOK&&!q.peiSoft?'胚不对':'')})});
+    newP.sort((a,b)=>b.dC-a.dC||b.dP-a.dP);
+    return {base,steps:out,holds,after:cur,newP:newP.filter(x=>x.dC>0||x.dP>0.5)}}
+  catch(e){LOGE(e,'planSteps');return null}
+  finally{items.length=n0;L.equip=eq0;try{simClr()}catch(e){}}}
+let PLANC=null,PLANBUSY=false,SIMG=0;   // SIMG：装备库正在临时试穿别的件（setGain），这时不算清单
+let VPLAN=false;   // 这次判断查过清单 → 结果不进缓存（清单会随整套变，缓存不认）
+function planGet(){VPLAN=true;const key=P().active+'|'+tgtVar()+'|'+items.length+'|'+JSON.stringify(LO().equip||{});
+  if(!PLANC){PLANC={};setTimeout(()=>{PLANC=null},0)}
+  if(!(key in PLANC)){if(PLANBUSY)return null;PLANBUSY=true;const ms=memoSt;memoSt=null;   // 模拟换装时不能用缓存（缓存不认身上穿什么）
+    try{PLANC[key]=planSteps(8)}finally{PLANBUSY=false;memoSt=ms}}
+  return PLANC[key]}
+function planBox(){const r=planGet();if(!r||r.base.pct==null)return '';
+  const also=s=>{const w=s&&wornTabs(s.id).filter(x=>x!==P().active);return w&&w.length?`<span class="hint">（也穿在 ${w.map(x=>esc(loName(x))).join('、')}）</span>`:''};
+  const li=s=>`<li><span class="chip">${s.type}</span> ${esc(s.txt)}${also(s.src)}　<b>${s.dC?'+'+s.dC+' 格，':''}${s.dP>=0?'+':''}${fmt(s.dP,1)}%</b> <span class="hint">→ ${fmt(s.pct,1)}%</span></li>`;
+  const top=r.steps.slice(0,5),more=r.steps.slice(5);
+  return `<div class="plan"><b>下一步做什么</b> <span class="hint">满配 ${r.base.N} 格凑齐 ${r.base.C} 格 · 先按补齐几格排，再按毕业率提升排</span>`
+    +(top.length?`<ol>${top.map(li).join('')}</ol>`:`<div class="hint">现在能做的都做完了，接下来要刷新件</div>`)
+    +(more.length?`<details><summary class="hint">还有 ${more.length} 步</summary><ol start="6">${more.map(li).join('')}</ol></details>`:'')
+    +r.holds.map(h=>`<div><span class="chip">先留着</span> ${esc(tagOf(h.src))} 有 ${h.txt.split('、').length} 个不错的转律位：${esc(h.txt)}，建议暂时留着，等别的件定了再选${also(h.src)}</div>`).join('')
+    +(r.newP.length?`<details><summary class="hint">要刷新件的部位（换成一件满配的能补多少）</summary><ul>${r.newP.slice(0,5).map(x=>`<li>${esc(slotName(x.k))}　<b>${x.dC?'+'+x.dC+' 格，':''}+${fmt(x.dP,1)}%</b>${x.why?' <span class="hint">'+esc(x.why)+'</span>':''}</li>`).join('')}</ul></details>`:'')
+    +`</div>`}
 /* 定音：只放毕业套的参考，不看现在身上的，也不替他决定 */
 function dyLine(t,s){
   if(t.pen==null&&t.dySkill==null)return '';
-  return `<span class="hint">毕业套定音参考：</span>武器四件 <b>外功穿透</b>`
+  return `<details class="dyRef"><summary class="hint">毕业套定音参考（点开）</summary>武器四件 <b>外功穿透</b>`
     +(t.pen!=null?` 目标 <b>${t.pen}</b>`:'')+(DYMAX[lvNum(LVK())]?`（单件最高 ${DYMAX[lvNum(LVK())].pen}）`:'')
-    +` · 防具四件 <b>指定技能增效</b>（${esc(s.w1)}武学·护盾/蓄力/特殊技）`+(t.dySkill!=null?` 目标 <b>${t.dySkill}%</b>`:'')+(DYMAX[lvNum(LVK())]?`（单件最高 ${DYMAX[lvNum(LVK())].sk.toFixed(1)}%）`:'')}
+    +` · 防具四件 <b>指定技能增效</b>（${esc(s.w1)}武学·护盾/蓄力/特殊技）`+(t.dySkill!=null?` 目标 <b>${t.dySkill}%</b>`:'')+(DYMAX[lvNum(LVK())]?`（单件最高 ${DYMAX[lvNum(LVK())].sk.toFixed(1)}%）`:'')+`</details>`}
 const dyRow=it=>{const t=(it.dy||{}).t||'none',n=(dyOpts(it.slot)||{})[t];
-  return `<li class="dy${t==='none'?' emp':''}"><span class="k">定音</span><span class="t">${t==='none'?'未定音':esc((it.dy.n&&/^skill/.test(t)?it.dy.n:(n||t)).replace(/\s*[\d.]+~[\d.]+%?/,''))}</span><span class="v">${t==='none'?'':fmt(+(it.dy||{}).v||0,1)}</span>${t!=='none'&&(it.dy||{}).r!=null?ylBar({t,r:it.dy.r},it.st):''}</li>`};
+  return `<li class="dy${t==='none'?' emp':''}"><span class="k">定音</span><span class="t">${t==='none'?'—':esc((it.dy.n&&/^skill/.test(t)?it.dy.n:(n||t)).replace(/\s*[\d.]+~[\d.]+%?/,''))}</span><span class="v">${t==='none'?'':fmt(+(it.dy||{}).v||0,1)}</span>${t!=='none'&&(it.dy||{}).r!=null?ylBar({t,r:it.dy.r},it.st):''}</li>`};
 const shortV=it=>{const v=verdictOf(it);return v?'·'+v.n.split('·')[0].replace(/件$/,''):''};
 const zlTxt=it=>`<span class="chip zlR">${(+it.zl||0)?'已转 律'+it.zl:zlUnk(it)?'转律位未知':'转律未用'}</span>`;
 function drawSlots(){
@@ -2308,7 +2418,7 @@ function drawSlots(){
     const opts='<option value="">（空着）</option>'+pool.map(x=>{
       const mk=stars(gradeOf(x))+' ',lt=loTags(x);
       const vv=verdictOf(x),vs=vv?'·'+(vv.k==='tmp'&&!/^换上/.test(vv.n)?'过渡':vv.n.split('·')[0].replace(/件$/,'').replace(/ /g,'')):'';
-      return `<option value="${x.id}"${x.id===id?' selected':''}>${tagOf(x)}${vs}${lt.length?'['+lt.join('/')+']':''} ${mk}${esc(x.name||'无名')} · ${ST[x.st]}</option>`}).join('');
+      return `<option value="${x.id}"${x.id===id?' selected':''}>${tagOf(x)}${vs}${lt.length===1?'['+lt[0]+']':lt.length?'[挂 '+lt.length+' 套]':''} ${mk}${esc(x.name||'无名')} · ${ST[x.st]}</option>`}).join('');
 
     const PH=it?peiHome(it):null;
     /* 显示和装备库完全一致：纯文字。改数值走下面那个「编辑这件」，
@@ -2897,6 +3007,13 @@ function gradRing(pct,label,col,lines){const R=34,C=2*Math.PI*R,f=pct==null?0:Ma
       stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 44 44)"/>${tick}
     <text x="44" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="var(--fg)" style="font-family:var(--f-num)">${pct==null?'—':fmt(pct,1)+'%'}</text>
     <text x="44" y="61" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(label)}</text></svg>`}
+/* v270（11-22 你定）：替补只认「同一件没有目标那条」的 —— 一件装备又有劲又有最小外功，它的最小外功不算劲的替补。
+   返回这套身上能当 c 的替补的 st 词条（数值 ÷ 满值），给毕业率和词条对比表共用 */
+function subVals(c,st,tier){const L=LO(),out=[];
+  SLOTS.forEach(k=>{const it=byId((L.equip||{})[k]);if(!it)return;
+    if(it.affixes.some(a=>a&&a.t&&a.t!=='none'&&cT(a.t)===c))return;
+    it.affixes.forEach(a=>{if(!a||!a.t||a.t==='none'||cT(a.t)!==st)return;const full=fullOf(a.t,tier);if(full)out.push(Math.min(1,(+a.v||0)/full))})});
+  return out}
 function gradCalc(){
   const L=LO(),out={},st=String(lvData().tier);
   /* A：词条毕业率（v265：肉坦也走这条，坦克套那条删了） */
@@ -2909,7 +3026,7 @@ function gradCalc(){
        v265（11-18）：按「值」取最好的 n 格 —— 真词条和 替补×系数 放在一起挑（一样大时真词条优先），
        不再是「真词条条数够了替补就不进来」：两条半值气血 + 一条满值体，体会顶掉一条半值的。*/
     const subT=SUBOF[c];let k=0;const pool=arr.map(x=>({x,s:0}));
-    if(subT&&!want[subT]){k=subK(c);if(k>0)(have[subT]||[]).forEach(x=>pool.push({x:x*k,s:1}))}
+    if(subT&&!want[subT]){k=subK(c);if(k>0)subVals(c,subT,st).forEach(x=>pool.push({x:x*k,s:1}))}
     pool.sort((a,b)=>b.x-a.x||a.s-b.s);const top=pool.slice(0,n);
     const got=top.reduce((a,o)=>a+o.x,0),subN=top.filter(o=>o.s).length;
     return {c,n,has:arr.length,subN,k,subT:subN?subT:null,got,gap:n-got}}).sort((a,b)=>b.gap-a.gap);
@@ -2977,7 +3094,7 @@ function drawDist(){
      哪怕 c 现在已经够了、一条都没用上，也要让你知道它不是废词条。（v263，11-17 你定）*/
   Object.entries(SUBOF).forEach(([c,st])=>{if(!(WM.want[c]>0)||WM.want[st]||!(subK(c)>0))return;
     subU[st]=0;const need=(WM.want[c]||0)-(WM.have[c]||0);
-    if(need>0&&(WM.have[st]||0)>0){const u=Math.min(WM.have[st],need);subU[st]=u;usedFor[c]=u;kFor[c]=subK(c)}});
+    const hv=subVals(c,st,String(lvData().tier)).length;if(need>0&&hv>0){const u=Math.min(hv,need);subU[st]=u;usedFor[c]=u;kFor[c]=subK(c)}});
   /* v265（11-18）：替补按系数折（和毕业率同一个 k），不再 1 条顶 1 条 —— 以前 劲 4 + 小外 6 显示「刚好」，毕业率却说缺 */
   const nn=v=>Math.abs(v-Math.round(v))<0.05?String(Math.round(v)):fmt(v,1);
   $('dist').innerHTML='<thead><tr><th>词条</th><th>现在</th><th>满配</th><th>差</th></tr></thead><tbody>'+
@@ -3530,7 +3647,7 @@ $('cvBox').addEventListener('click',e=>{const ed=D.opt.cvEd||(D.opt.cvEd={sid:re
 
 const baseChip=it=>{const b=itemBase(it),f=BASEFLD[it.slot]||[];if(!f.length)return '';
   const own=it.base||{};
-  return `<div class="hint">${f.map(([k,n])=>esc(n)+' '+(b.v[k]!=null?fmt(b.v[k],0)+(own[k]==null&&it.slot&&(ITEMBASE[it.st]||{})[it.slot]?(it.q==='p'?'（紫装 ×0.9）':'（默认）'):''):'<b style="color:var(--bad)">未填</b>')).join(' · ')}</div>`};
+  return `<div class="hint">${f.map(([k,n])=>esc(n)+' '+(b.v[k]!=null?fmt(b.v[k],0)+(own[k]==null&&it.slot&&(ITEMBASE[it.st]||{})[it.slot]?(it.q==='p'?'（紫装 ×0.9）':''):''):'<b style="color:var(--bad)">未填</b>')).join(' · ')}</div>`};
 function drawLib(){
   const all=itemsOf(),worn=new Set(Object.values(LO().equip||{}).filter(Boolean));
   const sw=!!D.opt.showWorn,mine=sw?all:all.filter(i=>!worn.has(i.id)||(editing&&editing.id===i.id));   // 正在编辑的在穿件临时露出来，编辑完自动收回
@@ -3541,31 +3658,33 @@ function drawLib(){
   $('showWorn').className=sw?'p':'';
   $('libSub').innerHTML=`${esc(P().name||'')} 的库：备用 ${all.length-nw} 件`
     +(nw?`，${esc(loName(P().active))}穿着 ${nw} 件${sw?'（已显示）':'（已收起）'}`:'')
-    +`（和别的角色不共用）`
+    +``
     +(all.length>=LIBMAX?` · <b style="color:var(--bad)">已满 ${LIBMAX} 件，先删掉不要的或点「清理重复」再录新的</b>`:all.length>=LIBMAX-5?` · 快满了（最多 ${LIBMAX} 件）`:'');
   libCount();     // 分页按钮上的件数
   const WOK=okTypes(),hid=H0;
   const card=it=>{const A=hueOf(it),use=usedBy(it.id);
-    const rows=it.affixes.map((a,i)=>a.t==='none'?'':`<li class="${WOK.has(a.t)?'':'w '}${i===0?'pei ':''}${(+it.zl===i&&i>0)?'zl':''}">
-        <span class="k">${i===0?'胚':'律'+i}${WOK.has(a.t)?'':' <em>废</em>'}</span>
+    /* v268（11-22 你指出 A1）：穿在别的页签、没穿在当前这套的件，结论和「废」标签都按最前面那个穿着它的页签看（以前按当前页签算，肉坦的件在会心外攻页签全变「扔」） */
+    const wt=wornTabs(it.id),VT=!wt.length||wt.includes(P().active)?P().active:wt[0],inVT=f=>asTab(VT,f),vtOther=VT!==P().active,WK=vtOther?inVT(()=>okTypes()):WOK;
+    const rows=it.affixes.map((a,i)=>a.t==='none'?'':`<li class="${WK.has(a.t)?'':'w '}${i===0?'pei ':''}${(+it.zl===i&&i>0)?'zl':''}">
+        <span class="k">${i===0?'胚':'律'+i}${WK.has(a.t)?'':' <em>废</em>'}</span>
         <span class="t">${(+it.zl===i&&i>0)?'↻':''}${esc(afName(a))}</span>
         <span class="v">${fmt(a.v,a.v>500?0:1)}</span>${ylBar(a,it.st)}</li>`).join('');
     const FIT=use.length?null:libFit(it);
     return `<div class="item ${A.gold?'gold':A.blue?'blue':''}${it.ext?' ext':''}${editing&&editing.id===it.id?' editing':''}">
-      <div class="hd"><span class="pos">${esc(tagOf(it)+(FIT?fitShort(FIT):shortV(it)))}</span>${it.ext?'<span class="chip extc">外来·测试</span>':''}
+      <div class="hd"><span class="pos">${esc(tagOf(it)+(FIT?fitShort(FIT):inVT(()=>shortV(it))))}</span>${it.ext?'<span class="chip extc">外来·测试</span>':''}
         <span class="loR">${use.length?loChips(it):'<span class="chip">备用</span>'}</span>
       </div>
       <div class="ti"><span class="nm">${esc(it.name||'无名')}</span></div>
       ${baseChip(it)}
       <div class="tags">
         <span class="chip ${LOCKED(it.st)?'cy':''}">${ST[it.st]}</span>${it.q==='p'?'<span class="chip" style="background:#e8dcf6;color:#6b3fa0;font-weight:700">紫装</span>':''}
-        ${stars(gradeOf(it),loName(P().active))}
+        ${inVT(()=>stars(gradeOf(it),loName(VT)))}
         ${altChip(A)}
         ${zlTxt(it)}
       </div>
       <ul class="afx">${rows}${dyRow(it)}</ul>
-      ${it.note?`<div class="hint">${esc(it.note)}</div>`:''}
-      ${FIT?fitLine(it,FIT)+(FIT.k==='drop'?'':cyAdvice(it.slot,it)+growAdvice(it)):verdictLine(it)+qcAdvice(it)+xsAdvice(it)+libAdvice(it)+(((verdictOf(it)||{}).k==='drop')?'':cyAdvice(it.slot,it)+growAdvice(it))}
+      ${it.note&&!/^官方面板导入 [\d/]+$/.test(it.note)?`<div class="hint">${esc(it.note)}</div>`:''}
+      ${FIT?fitLine(it,FIT)+(FIT.k==='drop'?'':cyAdvice(it.slot,it)+growAdvice(it)):(vtOther?`<div class="hint">这件穿在 <b>${esc(loName(VT))}</b>，下面的结论按那套看</div>`:'')+inVT(()=>verdictLine(it)+qcAdvice(it)+xsAdvice(it))+libAdvice(it)+inVT(()=>((verdictOf(it)||{}).k==='drop')?'':cyAdvice(it.slot,it)+growAdvice(it))}
       <div class="btns"><button data-ed="${it.id}">编辑这件</button><button class="del" data-del="${it.id}">删除</button></div>
       <div id="ed_${it.id}"></div>
     </div>`};
@@ -3729,7 +3848,7 @@ function renderEd(host){
       <label class="f">定音<select id="e_dt">${Object.entries(dyOpts(it.slot)).map(([k,v])=>`<option value="${k}"${k===it.dy.t?' selected':''}>${v}</option>`).join('')}</select>
         <input type="number" id="e_dv" step="0.1" value="${it.dy.v||0}"></label>
       <select id="e_dn"${dySkills(it.dy.t).length?'':' style="display:none"'}>${dnOpts(it.dy.t,it.dy.n||'')}</select>
-      <span class="hint">定音等两套定下来再调</span>
+      <span class="hint">定音最后再调：配装定了再定（承音不影响定音，承音后还能重调）</span>
     </div>
     <div class="bar" style="margin-top:10px">
       <span style="flex:1"></span>
@@ -3836,6 +3955,16 @@ function impDy(stat,v,s){
     /^snowparting/.test(stat)?'横刀':/^phalanx/.test(stat)?'陌刀':null;
   const t=w&&impSameW(w,s.w2)&&!impSameW(w,s.w1)?'skill2':'skill';
   return {t,v:+((v<=1?v*100:v).toFixed(6))}}
+/* v273（11-22 用户：导入要照实导出定音技能）：官方的定音其实写了是哪个技能（fanCharged = 扇·蓄力……），
+   按角色两门武学里用这把武器的那门，到 DYSKILL 名字表里找（推算的对法，待和游戏显示核对）。找不到唯一一条就不填。 */
+const DYKW={Q:'武学技',Charged:'蓄力',ChargeDamage:'蓄力',Special:'特殊',FrequentProjectile:'高频弹道',VariedCombo:'轻重击'};
+/* 官方表里没有的定音编号（只认得是哪门武学）：290401 = 明川药典（用户 11-22 说少英冠胄的定音是明川药典；是哪一条待确认） */
+const DYCODE={290401:'明川药典'};
+function impDyName(stat,j){const w=/^sword/.test(stat)?'剑':/^spear/.test(stat)?'枪':/^fan/.test(stat)?'扇':/^umb/.test(stat)?'伞':/^snowparting/.test(stat)?'横刀':/^phalanx/.test(stat)?'陌刀':null;
+  if(!w)return '';const kw=DYKW[stat.replace(/^(sword|spear|fan|umbrella|umb|snowparting|phalanxbane|phalanx)/,'')];if(!kw)return '';
+  const art=[j.kongfuMain,j.kongfuSub].map(k=>+k||0).filter(k=>impSameW(w,IMP_KF[Math.floor(k/100)])).map(k=>OFF_KF[k]).filter(Boolean);
+  const hit=DYSKILL.filter(n=>art.includes(n.split('·')[0])&&n.split('·')[1].includes(kw));
+  return hit.length===1?hit[0]:''}
 /* 阶位：拿「满值」去对 96/100/105/110/115 哪一档最近 */
 function impTier(lines){
   let best=null;
@@ -3896,9 +4025,11 @@ function impParse(text){
     /* 定音 */
     let dy={t:'none',v:0};
     if(att){const as=IMP_AFFIX[att.id];
-      if(as)dy=impDy(as,att.val,s);
+      if(as){dy=impDy(as,att.val,s);if(/^skill/.test(dy.t)){const n=impDyName(as,j);if(n)dy.n=n}}
+      else if(!ATKSLOT.has(slot)&&DYCODE[att.id]){dy={t:'skill',v:+((att.val<=1?att.val*100:att.val).toFixed(1)),n:DYCODE[att.id]};
+        info.push(`定音是 ${DYCODE[att.id]} 的（编号 ${att.id}，是哪一条认不出，可以在编辑里选）`)}
       else if(!ATKSLOT.has(slot)){dy={t:'skill',v:+((att.val<=1?att.val*100:att.val).toFixed(1))};
-        info.push('防具定音是某个武学的技能增伤，官方数据没写是哪把，先记成主武器的，请核对')}
+        info.push(`定音编号 ${att.id} 认不出是哪个技能，先记成主武器武学的，请在编辑里选是哪个技能`)}
       else warn.push(`定音（编号 ${att.id}）认不出，先空着`)}
     /* 转律位：官方数据里没有标出来。2026-11-05 曾把「第 5 个字段 = false」当成转律标记，被用户的截图推翻 ——
        那个字段对应的是「词条后面有没有大拇指图标」，跟转律无关。所以一律「未用」，让人自己选（游戏里带「[转]」的那条）。 */
@@ -4025,7 +4156,7 @@ function impRender0(){
       ${impStatus(p,i)}
       <ul class="afx impAfx">${p.affixes.map((a,k)=>a.t==='none'?`<li><span class="k">${k?'律'+k:'胚'}</span><span class="t"><i>（空）</i></span><span class="v"></span></li>`:`<li class="${k===0?'pei':''}"><span class="k">${k?'律'+k:'胚'}</span><span class="t">${esc(TN(a.t))}</span><span class="v">${fmt(a.v,a.v>500?0:1)}</span>${ylBar(a,p.st)}</li>`).join('')}</ul>
       <div class="impL">
-        ${p.dy.t!=='none'?`<span class="hint">定音 ${esc((dyOpts(p.slot)[p.dy.t]||p.dy.t).split(' ')[0])} ${p.dy.v}</span>`:''}
+        ${p.dy.t!=='none'?`<span class="hint">定音 ${esc(p.dy.n||(dyOpts(p.slot)[p.dy.t]||p.dy.t).split(' ')[0])} ${p.dy.v}</span>`:''}
         ${p.base&&Object.keys(p.base).length?`<span class="hint">自带 ${Object.entries(p.base).map(([k,v])=>({atkMin:'最小攻击',atkMax:'最大攻击',def:'外防',hp:'气血'}[k]||k)+' '+v).join(' · ')}</span>`:''}</div>
       ${p.info&&p.info.length?`<div class="impI">${p.info.map(esc).join('<br>')}</div>`:''}
       ${p.warn.length?`<div class="impW">${p.warn.map(esc).join('<br>')}</div>`:''}</div>`).join('');
@@ -4084,6 +4215,7 @@ async function impApply(){
         if(p.zlk&&!it.zlk){it.zl=p.zl||0;it.zlk=1;ch=true}
         if(o.affixes.some(a=>a.r!=null)&&!(it.affixes||[]).some(a=>a.r!=null)){it.affixes=it.affixes.map((a,i)=>o.affixes[i]&&o.affixes[i].t===a.t&&o.affixes[i].r!=null?{...a,r:o.affixes[i].r}:a);ch=true}
         if(o.dy&&o.dy.r!=null&&it.dy&&it.dy.r==null&&it.dy.t===o.dy.t){it.dy={...it.dy,r:o.dy.r};ch=true}
+        if(o.dy&&o.dy.n&&it.dy&&!it.dy.n&&it.dy.t===o.dy.t){it.dy={...it.dy,n:o.dy.n};ch=true}   // v273：补上技能名（你选过的不动）
         if(o.base&&!(it.base&&Object.keys(it.base).length)){it.base=o.base;ch=true}
         if(ch)await putItem(it);dup++;id=it.id}}
     else if((M.kind==='changed'||M.kind==='maybeCy')&&p.why!=='当成新装备录入'){const it=byId(M.id);if(it){
@@ -4808,7 +4940,9 @@ window.addEventListener('storage',e=>{if(!localMode||!libOK||!e||!e.newValue)ret
     else if(e.key===LS_ITEMS&&e.newValue!==lastItemsLocal){items=JSON.parse(e.newValue).map(hydItem);lastItemsLocal=e.newValue;render()}}
   catch(er){LOGE(er,'别的标签页的改动读不进来')}});
 /* v266（8.5 第 11 条）：官方导出没有定音的具体技能名。重新导入更新原件时，定音种类没变、新的又没带名字 → 留你原来选的；种类变了就不留（原来那个名字已经不对了） */
-function keepDyN(old,neu){if(!neu)return neu;if(neu.n||!old||!old.n||old.t!==neu.t)return neu;return {...neu,n:old.n}}
+function keepDyN(old,neu){if(!neu)return neu;if(!old||!old.n||old.t!==neu.t)return neu;
+  if(neu.n&&!(String(old.n).startsWith(neu.n+'·')))return neu;   // v273：官方给了技能名就以官方为准；官方只认得武学（DYCODE）、你选过那门武学的某一条 → 留你选的
+  return {...neu,n:old.n}}
 /* ===== 截图识别录入 =====
    用 sample 能力把游戏截图交给 Claude，要它吐结构化 JSON，再填进表单。
    三条硬规则：
@@ -5111,9 +5245,12 @@ function memoBegin(){memoIt=new WeakMap();const p=P(),mine=items.filter(i=>i.pid
 function memoEnd(){if(memoSt)memoSt.on=false}
 function memoWrap(name,f){return function(it,...a){
   if(!memoSt||!memoSt.on||VEQ||!it||!it.slot)return f.call(this,it,...a);
+  if((PLANBUSY||SIMG)&&name==='verdictOf0')return f.call(this,it,...a);   // v272：清单算到一半 / 装备库试穿时的判断不进缓存
   const p=P(),key=it.slot+'\u0002'+name+'|'+sc().id+'|'+p.active+'|'+npNow()+'|'+curVarSafe()+'|'+JSON.stringify(a)+'|'+itSig(it);
   if(MEMO.has(key))return MEMO.get(key);
-  const v=f.call(this,it,...a);MEMO.set(key,v);return v}}
+  const ov=VPLAN;VPLAN=false;let v,ok=false;
+  try{v=f.call(this,it,...a);ok=true}finally{const used=VPLAN;VPLAN=ov||used;if(ok&&!used)MEMO.set(key,v)}   // v272：查过清单的结果不缓存
+  return v}}
 qcOf=memoWrap('qcOf',qcOf);gradeOf=memoWrap('gradeOf',gradeOf);idealMatch=memoWrap('idealMatch',idealMatch);
 verdictOf0=memoWrap('verdictOf0',verdictOf0);libFit=memoWrap('libFit',libFit);hueOf=memoWrap('hueOf',hueOf);
 compOf=memoWrap('compOf',compOf);rerollInfo=memoWrap('rerollInfo',rerollInfo);qcAlt=memoWrap('qcAlt',qcAlt);
@@ -5419,6 +5556,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v267。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v273。
 </footer>
 </html>
