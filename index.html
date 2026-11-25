@@ -543,7 +543,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v276';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v277';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -4049,6 +4049,12 @@ function impParse(text){
     const zl=0;                                   /* v238（方案 7c）：导出里没有转律位 → 记「未知」（zlk 不设），不当成「没用过」 */
     const base={};Object.entries(ex.baseAttrs||{}).forEach(([k,v])=>{const f=IMP_BASEK[k],n=impNum(v);if(f&&n!=null)base[f]=n});
     if(att&&att.ratio!=null&&dy.t!=='none')dy.r=+att.ratio.toFixed(4);
+    /* v277（11-25 排查：一件胸甲的定音读成 100）：官方表里没有的定音编号（如 291003），数值的单位看不出来 ——
+       那件官方给的是「数值 1、比例 1」，页面按 ≤1 是小数乘了 100。认不出的编号算出来超过这一阶的满值时，改按官方比例 × 满值记，并提示核对。 */
+    if(att&&!IMP_AFFIX[att.id]&&!ATKSLOT.has(slot)&&dy.t!=='none'){const lvN=/^\d+$/.test(String(st||''))?+st:100,full=+((DYMAX[lvN]||DYMAX[100]||{}).sk)||0;   // 防具定音满值表（100 阶 7.0、105 阶 8.0；表里没有的阶按 100 阶）
+      if(full&&dy.v>full+0.05){const r0=att.ratio!=null?+att.ratio:null;const old=dy.v;
+        if(r0!=null&&r0>0&&r0<=1.0001){dy.v=+(r0*full).toFixed(1);info.push(`定音编号 ${att.id} 官方给的数值是 ${att.val}，看不出单位（按小数算是 ${(+old).toFixed(1)}，超过这一阶满值 ${(+full).toFixed(1)}）—— 按官方比例 ${(r0*100).toFixed(0)}% 记成 ${(+dy.v).toFixed(1)}，请和游戏核对`)}
+        else{dy={t:'none',v:0};warn.push(`定音编号 ${att.id} 官方给的数值是 ${att.val}，看不出单位，先空着，请在编辑里填`)}}}
     /* 品质（推算，11-14 你的导出）：词条编号第 5 位 —— 胚 3 / 律 3 = 金；胚 2 / 律 4 = 紫（胸甲 #4、腕甲两件紫装都对上） */
     const dig=x=>String(x||'').charAt(4);const q=tun.some((a,i)=>i===0?dig(a.id)==='2':dig(a.id)==='4')?'p':'';
     out.push({gs,no,slot,st:st||'100',q,wp:kind==='w'?(wt||(slot==='dao'?s.w1:s.w2)):null,affixes:lines.map(({t,v,ratio,k,w,sy,abs})=>({t,v,...(ratio!=null?{r:+ratio.toFixed(4)}:{}),...(abs?{k,abs,...(w?{w}:{}),...(sy?{sy}:{})}:{})})),dy,zl,base,setCN:IMP_SETCN[IMP.set[ex.suffix]]||'',warn,info,on:true,wKnown:kind==='w'&&!!wt})});
@@ -5573,6 +5579,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v276。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v277。
 </footer>
 </html>
