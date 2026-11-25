@@ -543,7 +543,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v273';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v276';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -1491,7 +1491,10 @@ const SAMEAS={wxMax:'selfMax',wxMin:'selfMin'};
 const npNow=()=>{try{return (typeof LO==='function'&&LO()&&LO().np)||'boss'}catch(e){return 'boss'}};
 /* 小流派也可声明 same（11-12 肉坦：气血/体/御/外防同等、劲=最大外功）；只对当前存档的小流派生效 */
 /* 11-13 性能：cT 每次渲染要跑上万次，不能走 LO()/curV()（会重算 loList，整页卡到几十秒）→ 直接读当前存档的小流派名 */
-const vSame=()=>{try{const p=P(),L=(p.lo||{})[p.active];if(!L)return null;const vs=sc().vars;
+/* v275：验「第 vi 个小流派」时（qcOf / gradeOf / idealMatch 带 vi 参数），用被验的那个小流派的 same，不用当前页签的 ——
+   否则从肉坦页签看，别的小流派也会把最小外功当最大外功（v275 改肉坦时发现：陌刀#6 被说成「势会心大外合格」） */
+let VOVR;
+const vSame=()=>{if(VOVR!==undefined)return VOVR;try{const p=P(),L=(p.lo||{})[p.active];if(!L)return null;const vs=sc().vars;
   const v=L.vn?vs.find(x=>x.n===L.vn):vs[Math.min(L.v||0,vs.length-1)];return (v&&v.same)||null}catch(e){return null}};
 const cT=t=>{t=SAMEAS[t]||t;if(t==='boss'||t==='pvp')return npNow();const m=(typeof sc==='function'&&sc().same)||null,mv=vSame();return (mv&&mv[t])||(m&&m[t])||t};
 const poolHas=(slot,t)=>{const c=cT(t);for(const x of zlPool(slot))if(cT(x)===c)return true;return false};
@@ -3292,7 +3295,7 @@ function qcBlock(n,vi,isAct,sid){
         return `<span class="tg ${k}">${esc(TN(t))}</span>`};
       const got=!mine.length?'<span class="hint">库里没有这个部位的件</span>'
         :ok.length?`<b style="color:var(--good)">${ok.map(o=>{const v=sameVi?verdictOf(o.x):null;return esc(tagOf(o.x))+(v?'<span class="hint">·'+esc(v.n)+'</span>':'')}).join('、')}</b>`
-        :!b0.q.peiOK?`<span style="color:var(--bad)">都不行</span><span class="hint"> · 最好的 ${esc(tagOf(b0.x))} 胚是 ${esc(TN(b0.x.affixes[0].t))}，<b>胚改不了</b></span>`
+        :!b0.q.peiOK&&!b0.q.peiSoft?`<span style="color:var(--bad)">都不行</span><span class="hint"> · 最好的 ${esc(tagOf(b0.x))} 胚是 ${esc(TN(b0.x.affixes[0].t))}，<b>胚改不了</b></span>`
         :`<span class="hint"><b>${esc(tagOf(b0.x))}</b> ${gradeOf(b0.x,vi).star}/3★`
           +(b0.q.missHard.length?`，缺 <b style="color:var(--bad)">${b0.q.missHard.map(t=>esc(TN(t))).join('、')}</b>`:'')+`</span>`;
       const peiH=noPei?'<span class="hint">随便</span>':tag(pei,true)+(pAlt.length?'<span class="tg '+(ref?(pAlt.some(t=>cT(t)===peiHas)?'h':'n'):'')+'">/'+esc(pAlt.map(t=>TN(t)).join('/'))+'</span>':'');
@@ -3748,8 +3751,8 @@ const DYCAP={'96':{pen:11.0,wx:13.0,sk:6.0},'100':{pen:12.8,wx:15.2,sk:7.0},'105
 const dyFull=(t,st)=>{const c=DYCAP[String(st||'100').replace(/^cy/,'')||'100']||DYCAP['100'];
   return t==='extPen'||t==='defRes'?c.pen:t==='wxPen'||t==='selfPen'?c.wx:t==='skill'||t==='skill2'?c.sk:0};
 function ovCheck(o){const out=[],f1=x=>fmt(x,x>500?0:1);
-  (o.affixes||[]).forEach((a,i)=>{if(!a||!a.t||a.t==='none')return;const atk=a.k==='atkMax'||a.k==='atkMin',full=fullOf(atk?'selfMax':a.t,o.st),v=+a.v||0;if(!full)return;
-    if(v>full*1.005+0.05||v<full*0.5-0.05)out.push(`${i===0?'胚':'律'+i} ${esc(atk?atkLabel(a.k==='atkMax'?'max':'min',a.sy):TN(a.t))} <b>${f1(v)}</b>（这阶范围 ${f1(full*0.5)} ~ ${f1(full)}）`)});
+  (o.affixes||[]).forEach((a,i)=>{if(!a||!a.t||a.t==='none')return;const atk=a.k==='atkMax'||a.k==='atkMin',full=fullOf(atk?'selfMax':a.k==='wdmg'?'dmgW':a.t,o.st),v=+a.v||0;if(!full)return;
+    if(v>full*1.005+0.05||v<full*0.5-0.05)out.push(`${i===0?'胚':'律'+i} ${esc(atk?atkLabel(a.k==='atkMax'?'max':'min',a.sy):a.k==='wdmg'?(a.w||'?')+'武学增伤':TN(a.t))} <b>${f1(v)}</b>（这阶范围 ${f1(full*0.5)} ~ ${f1(full)}）`)});
   const d=o.dy||{};if(d.t&&d.t!=='none'){const full=dyFull(d.t,o.st),v=+d.v||0;
     if(full&&(v>full*1.005+0.05||v<full*0.6-0.05))out.push(`定音 <b>${f1(v)}</b>（这阶范围 ${f1(full*0.6)} ~ ${f1(full)}）`)}
   return out}
@@ -3788,13 +3791,23 @@ const atkParse=v=>{const m=/^atk:(max|min):([a-z]+|\?)$/.exec(v||'');return m?{k
 const atkLabel=(mm,sy)=>(mm==='max'?'最大':'最小')+(SYS[sy]?SYS[sy]+'攻击':'属攻（没记是哪一系，请重选）');
 function atkOpts(cur){const own=sc().sys,o=[];[own,...Object.keys(SYS).filter(x=>x!==own)].forEach(sy=>['max','min'].forEach(mm=>o.push(ATKV(mm,sy))));
   const c=atkParse(cur);if(c&&c.sy==='?')o.push(cur);return o}
-const edVal=a=>!a?'none':(a.k==='atkMax'||a.k==='atkMin')?ATKV(a.k==='atkMax'?'max':'min',a.sy):(a.t||'none');
-const edAf=(v,val)=>{const q=atkParse(v);return q?{t:q.k,k:q.k,sy:q.sy,abs:true,v:val}:{t:v,v:val}};
+/* v274（11-23 你报的：录别的流派的武器，「伞武学增效」读不出、也选不到）：武器格的武学增伤照实录 ——
+   下拉列每种武器（这格本流派那把排最前），选什么存什么（值写成 wd:伞，存进库是 {t:'wdmg',w:'伞'}）。
+   以前只有「本流派两把」：别的武器的增伤截图读成空格；已经存着的，在别的流派里编辑一次再存会被清掉（和 v267 属攻那个一样）。 */
+const WPALL=['陌刀','横刀','剑','枪','扇','伞','双刀','拳甲','绳镖','舞绫鼓'];
+const WDV=w=>'wd:'+(w||'?'),wdParse=v=>{const m=/^wd:(.+)$/.exec(v||'');return m?m[1]:null};
+function wdOpts(k,cur){const S=sc(),own=k==='dao'?S.w1:S.w2,o=[own];[S.w1,S.w2,...WPALL].forEach(w=>{if(w&&!o.some(x=>wSame(x,w)))o.push(w)});
+  const c=wdParse(cur);if(c&&!o.some(x=>wSame(x,c)))o.push(c);else if(c){const i=o.findIndex(x=>wSame(x,c));o[i]=c}
+  return o.map(WDV)}
+const edVal=a=>!a?'none':(a.k==='atkMax'||a.k==='atkMin')?ATKV(a.k==='atkMax'?'max':'min',a.sy):a.k==='wdmg'?WDV(a.w):(a.t||'none');
+const edAf=(v,val)=>{const q=atkParse(v),w=wdParse(v);return q?{t:q.k,k:q.k,sy:q.sy,abs:true,v:val}:w?{t:'wdmg',k:'wdmg',w,abs:true,v:val}:{t:v,v:val}};
 function afxOpts(k,cur){const weapon=k==='dao'||k==='qiang',out=[];
   [...COMMON,...(SLOTSP[k]||[])].filter(t=>t!=='none'&&!LVNO(k).has(t)).forEach(t=>{
     if(!weapon&&t==='selfMax'){atkOpts(cur).forEach(v=>out.push(v));return}
-    if(!weapon&&(t==='selfMin'||t==='outer'))return;out.push(t)});
-  return '<option value="none">（空）</option>'+out.map(t=>{const q=atkParse(t);return `<option value="${t}">${esc(q?atkLabel(q.mm,q.sy):TN(t))}</option>`}).join('')}
+    if(!weapon&&(t==='selfMin'||t==='outer'))return;
+    if(weapon&&(t==='dmgW'||t==='dmgW2')){wdOpts(k,cur).forEach(v=>out.push(v));return}
+    out.push(t)});
+  return '<option value="none">（空）</option>'+out.map(t=>{const q=atkParse(t),w=wdParse(t);return `<option value="${esc(t)}">${esc(q?atkLabel(q.mm,q.sy):w?w+'武学增伤':TN(t))}</option>`}).join('')}
 /* v257（11-16 你定）：防具胚下拉的顺序 —— 冠 / 胸：会心、精准、会意、气血、外防；胫 / 腕：劲、会心、精准、会意、气血、外防。武器、环佩不变。
    只管显示顺序；PEIPOOL 本身不动（推满配长相时拿它的顺序分先后） */
 const APEISHOW=['crit','acc','intent','hp','def'];
@@ -4513,7 +4526,7 @@ function ocrParse(text,s){
     let hit=null;
     if(wm&&wm[1]!=='全'){const key=wm[1].replace(/s$/,'');
       const w=Object.entries(OCR_W).find(([k])=>ocrN(k).replace(/s$/,'')===key);
-      if(w)hit={code:impSameW(w[1],s.w1)?'dmgW':impSameW(w[1],s.w2)?'dmgW2':'none'}}
+      if(w)hit={code:impSameW(w[1],s.w1)?'dmgW':impSameW(w[1],s.w2)?'dmgW2':WDV(w[1])}}   // v274：别的武器的增伤照实记（以前当空格）
     if(!hit&&!isPen)hit=ocrMatch(n,LB);
     const isDy=isPen||(!hit&&/[-–—·]/.test(ln)&&/dm[gc]|boost|增伤|增效|加成/i.test(ln));
     if(!hit&&!isDy&&!/\d[.,:：]\d/.test(ln)&&(ln.match(/[一-鿿A-Za-z]/g)||[]).length<2)continue;   // 光有数字没有字的行不要；但有小数的一定是词条（劲 / 敏 / 势 只有一个字，常被读成符号）
@@ -5045,7 +5058,9 @@ async function runOCR(blob,msg){
      页面按名字再认一次（和本地识别同一张名字表）；两边不一样就以照抄的字为准，并在提示里写出来 */
   const LB=ocrLabels(sc()),byTxt=[];
   for(let i=0;i<5;i++){const a=r.affixes[i]||{};
-    let t=ALL.has(a.t)?a.t:'none';
+    let t=ALL.has(a.t)||wdParse(a.t)?a.t:'none';
+    if(t==='dmgW'||t==='dmgW2')t=WDV(t==='dmgW'?sc().w1:sc().w2);
+    if(t==='none'&&a.txt){const m=/([一-鿿]{1,3}?)武?学增[伤效]/.exec(String(a.txt)),wv=m&&m[1]!=='全'&&Object.entries(OCR_W).find(([k])=>k===m[1]);if(wv)t=WDV(wv[1])}
     if(a.txt){const nm=ocrN(String(a.txt).replace(/\[?\s*转\s*\]?/,'')),m=nm?ocrMatch(nm,LB):null;
       if(m&&m.e===0&&!(m.L===1&&nm.length>2)&&ALL.has(m.code)&&m.code!==t){byTxt.push({i,was:t,now:m.code,txt:String(a.txt)});t=m.code}}
     got.push({t,v:Math.round((+a.v||0)*10)/10})}
@@ -5251,7 +5266,9 @@ function memoWrap(name,f){return function(it,...a){
   const ov=VPLAN;VPLAN=false;let v,ok=false;
   try{v=f.call(this,it,...a);ok=true}finally{const used=VPLAN;VPLAN=ov||used;if(ok&&!used)MEMO.set(key,v)}   // v272：查过清单的结果不缓存
   return v}}
-qcOf=memoWrap('qcOf',qcOf);gradeOf=memoWrap('gradeOf',gradeOf);idealMatch=memoWrap('idealMatch',idealMatch);
+const vScope=f=>function(it,...a){const vi=a[0];if(typeof vi!=='number')return f.call(this,it,...a);
+  const v=(sc().vars||[])[vi],ov=VOVR;VOVR=(v&&v.same)||null;try{return f.call(this,it,...a)}finally{VOVR=ov}};
+qcOf=vScope(memoWrap('qcOf',qcOf));gradeOf=vScope(memoWrap('gradeOf',gradeOf));idealMatch=vScope(memoWrap('idealMatch',idealMatch));
 verdictOf0=memoWrap('verdictOf0',verdictOf0);libFit=memoWrap('libFit',libFit);hueOf=memoWrap('hueOf',hueOf);
 compOf=memoWrap('compOf',compOf);rerollInfo=memoWrap('rerollInfo',rerollInfo);qcAlt=memoWrap('qcAlt',qcAlt);
 const inPass=fn=>function(...a){if(memoSt&&memoSt.on)return fn.apply(this,a);memoBegin();try{return fn.apply(this,a)}finally{memoEnd()}};
@@ -5556,6 +5573,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v273。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v276。
 </footer>
 </html>
