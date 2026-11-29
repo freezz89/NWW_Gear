@@ -537,7 +537,7 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v292';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v293';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -1491,7 +1491,7 @@ function gapOf(){const WM=wasteMap(),gap={};
 /* 转律池：每个部位固定 6 格，所有流派同构（牵丝玉、裂石威两套实物都验过）
    武器两件 = 小外、大外、会心、劲、敏、最大无相
    其余六件 = 小外、大外、会心、劲、敏、最大◯◯（本系属攻）
-   转不出来的：势、精准率、会意率、体、御、气血、外功防御，以及全部神力词条 */
+   转不出来的（v195 起选别系方向能转出势、会意；v293 起选「通用」方向能转出体、御、气血、外功防御）：只剩精准率、最小本系属攻和全部神力词条 */
 /* 转律池 —— 2026-10-27 全部实测，共 27 张「◯◯·转律词库」截图。
    【结论一】池子是「系」级的，不是流派级：
      冠胄那组给了全套 11 张（11个流派各一张），按属攻名字归类正好 4 个系，
@@ -1516,7 +1516,12 @@ const ZLSHAPE={
   lieshi :{gear:['minA','maxA','selfMax','crit','jin','min'],   wep:['minA','maxA','crit','jin','min','wxMax']},
   qiansi :{gear:['minA','maxA','selfMax','crit','jin','min'],   wep:['minA','maxA','crit','jin','min','wxMax']},
   pozhu  :{gear:['minA','maxA','selfMax','crit','jin','min'],   wep:['minA','maxA','crit','jin','min','wxMax']},
+  /* v293（11-28 你截图）：转律方向里还有一个「通用」，8 个部位都能选，池子 4 格：气血、外功防御、体、御（100 阶 1722~3444、22.7~45.4、28.7~57.4，= 满值 50%~100%）。
+     不是一个系，所以不进 SYSN；方向名见 ZLDN。 */
+  tong   :{gear:['hp','def','ti','yu'], wep:['hp','def','ti','yu']},
 };
+const ZLDN={tong:'通用'};
+const dirName=sy=>(typeof SYSN!=='undefined'&&SYSN[sy])||ZLDN[sy]||sy;
 /* 哪些部位算实测过：八个部位全有了，没有推测格（52 张转律词库截图，2026-10-26~27）。 */
 const ZLDONE={tou:'gear',xiong:'gear',tui:'gear',shou:'gear',huan:'gear',pei:'gear',dao:'wep',qiang:'wep'};
 /* 用户自己录的池子（存在存档里，会同步）。键是「系|部位」，会盖过上面的实测表 */
@@ -1532,7 +1537,7 @@ function zlSeen(k){const sy=sc().sys;
 function zlDir(k,t){const g=(k==='dao'||k==='qiang')?'wep':'gear',own=sc().sys,o=zlSeen(k);t=cT(t);
   if(o&&o.pool.some(x=>cT(x)===t))return '';
   const ss=Object.keys(ZLSHAPE).filter(sy=>sy!==own&&ZLSHAPE[sy][g].some(x=>cT(x)===t));
-  return ss.length?'选'+ss.map(x=>SYSN[x]).join('/')+'方向':''}
+  return ss.length?'选'+ss.map(dirName).join('/')+'方向':''}
 function zlPool(k){const e=zlSeen(k);
   if(e){const g=(k==='dao'||k==='qiang')?'wep':'gear',U=new Set(e.pool);Object.values(ZLSHAPE).forEach(sh=>sh[g].forEach(t=>{if(cT(t)!=='selfMax')U.add(t)}));return U}
   return new Set((k==='dao'||k==='qiang')?['minA','maxA','crit','jin','min','wxMax']:['minA','maxA','selfMax','crit','jin','min'])}
@@ -2177,7 +2182,7 @@ const ZLALL=new Set(['minA','maxA','crit','jin','min','wxMax','selfMax']);
 function zlPool0(t,slot){
   if(slot)return zlPool(slot).has(t);
   const sh=ZLSHAPE[sc().sys];
-  return sh?(sh.gear.includes(t)||sh.wep.includes(t)):ZLALL.has(t)}
+  return sh?(sh.gear.includes(t)||sh.wep.includes(t)||ZLSHAPE.tong.gear.includes(t)):ZLALL.has(t)||ZLSHAPE.tong.gear.includes(t)}
 /* 分母 = 满配全套的词条总价值 ÷ 8（稀缺词条是摊在八件上的，一件不可能四条都是势），
    再给「这个部位的胚能开出这套要的东西」加一份胚溢价。 */
 const denCache={};
@@ -5899,6 +5904,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v292。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v293。
 </footer>
 </html>
