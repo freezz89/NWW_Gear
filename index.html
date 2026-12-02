@@ -294,6 +294,9 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 .impConf .rk{display:inline-block;min-width:72px;font-weight:600}
 .tg{display:inline-block;font-size:11px;line-height:1.5;padding:0 5px;border-radius:8px;border:1px solid var(--line);color:var(--muted);margin:0 2px;vertical-align:1px}
 .tg-auto{border-color:var(--jade);color:var(--jade)}.tg-full{border-color:var(--copper);color:var(--copper)}.tg-user{border-color:var(--fg);color:var(--fg)}
+.qqPop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.qqBox{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.qqList{display:flex;flex-direction:column;gap:6px;margin:10px 0}.qqList label{line-height:1.6}.qqBtns{display:flex;gap:8px;align-items:center}
 .rset{display:flex;flex-direction:column;gap:8px;margin-top:6px}.rrow{line-height:2}.rrow .rk{display:inline-block;min-width:96px;font-weight:600}
 .bkBar{border:1px solid var(--jade);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:13px;line-height:1.7;background:var(--surface)}
 .plan{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px}.plan ol,.plan ul{margin:4px 0 2px 18px;padding:0}.plan li{margin:2px 0}.plan .chip{margin-right:4px}
@@ -472,7 +475,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 </ul></div></details>
 <details class="guide" data-g="data2"><summary>数据页怎么用（v296 起从数据页搬到这里）<span class="gs">角色设置 · 算出来的面板 · 点开/收起</span></summary><div class="gb">
 <ul>
-<li><b>角色设置</b>：官方导出里没有的单人模式等级、武库、叠音、蹊跷，按角色存一次。旁边的小标记：<b>推算</b>＝页面自己推的，<b>默认</b>＝没改过，<b>按满值</b>＝空着、按该级满值算，<b>你改的</b>＝你填过的。</li>
+<li><b>角色设置</b>：官方导出里没有的单人模式等级、武库、叠音、蹊跷，按角色存一次。还没满就自己填数；满了点「按满值」一键填好（格子空着也按满值算）。蹊跷点「选区」勾你开了的区。武库选了通用、可本系满足不了武学天赋时会出红字提醒。</li>
 <li><b>我算的面板</b>：不用填，分组可以点开收起（默认只开攻击、三率）。全部按基本盘 + 这套的装备、心法、武学、套装、弓算出来，点 ? 看每一层。气血、外防还缺基础值，只作参考。</li>
 <li><b>导出备份 / 导入备份</b>（页面最上面）：换电脑或清缓存前先导出一份。导入会先给你预览，确认后才覆盖。</li>
 </ul></div></details>
@@ -598,7 +601,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v312';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v313';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -2961,23 +2964,28 @@ function drawBase(){
   $('baseSub').textContent=`${p.name||''} · ${loName(p.active)} · 全部按基本盘 + 这套的装备、心法、武学、套装、弓算出来，不用填`;
   setHTML($('basePanel'),roleSetBox(p,c,WA)+panelBox(R,c))}
 function roleSetBox(p,c,WA){const LV=lvData(),sy=SYS[sc().sys],mj=sc().sys==='mingjin';
-  const num=(k,v,ph)=>`<input type="number" step="0.1" data-calc="${k}" value="${v!=null&&v!==''?v:''}" placeholder="${ph}" style="width:76px">`;
-  const fullTag=v=>v==null||v===''?tagH('full'):tagH('user');
-  const wkBy=c.wk.by==='user'?'user':'auto';
-  const wkTxt=`不带武库：${mj?'最大':'最小'}${sy} ${fmt(WA.v,1)} ${WA.mode==='gen'?'≥':'<'} 武学天赋上限 ${fmt(WA.cap,2)}（${WA.d>=0?'多':'差'} ${fmt(Math.abs(WA.d),1)}）→ 推算用<b>${WA.mode==='gen'?'通用':'属攻'}</b>`;
-  const qqDft=QQREG.every(r=>!!(c.qqR||{})[r[0]]===!!r[6]);
+  /* v313（12-02 你定）：不显示推算过程，也不显示小标记；只在选错时提示 —— 选了通用、可本系不够满足不了武学天赋。
+     「按满值」按钮把这一行填成当前单人等级的满值；格子空着照旧按满值算（灰字是满值）。蹊跷改成摘要 + 「选区」小窗。 */
+  const num=(k,v,ph)=>`<input type="number" step="0.1" data-calc="${k}" value="${v!=null&&v!==''?v:''}" placeholder="${ph}" title="空着按 ${esc(LV.n)} 满值 ${ph} 算" style="width:76px">`;
+  const mode=wkMode(),kn=(mj?'最大':'最小')+sy;
+  const wkBad=mode==='gen'&&WA.d<-1e-6?`<div class="hint" style="color:var(--bad)">满足不了武学天赋：不带武库${esc(kn)} ${fmt(WA.v,1)}，要 ${fmt(WA.cap,2)}，武学天赋只触发 ${fmt(WA.v/WA.cap*100,0)}%（少 ${fmt(-WA.d,1)} ${esc(kn)}）→ 选属攻</div>`:'';
+  const QS=QQREG.filter(r=>r[6]),on=QS.filter(r=>c.qqR&&c.qqR[r[0]]),sm=i=>on.reduce((a,r)=>a+r[i],0);
+  let pop='';
+  if(qqDraft){const n=QS.filter(r=>qqDraft[r[0]]).length;
+    pop=`<div class="qqPop" data-qq="bg"><div class="qqBox"><b>蹊跷 · 勾你开了的区</b> <span class="hint">（${n}/${QS.length}）</span>
+      <div class="qqList">${QS.map(r=>`<label><input type="checkbox" data-qqc="${r[0]}"${qqDraft[r[0]]?' checked':''}> ${esc(r[1])} <span class="hint">外攻 ${r[2]}~${r[3]} · 气血 ${r[4]} · 外防 ${r[5]}</span></label>`).join('')}</div>
+      <div class="qqBtns"><button class="mini" data-qq="all">全选（满）</button><span style="flex:1"></span><button class="mini" data-qq="cancel">取消</button><button class="mini p" data-qq="ok">确定</button></div></div></div>`}
   return `<div class="card" style="margin-top:0"><div class="bar"><b>角色设置</b><span class="hint"> · 官方导出里没有的这几样，按角色存一次；数值空着就按该级满值</span></div>
    <div class="rset">
-    <div class="rrow"><span class="rk">单人模式等级</span><select data-solo="1">${LEVELS.map(L=>`<option value="${L.lv}"${L.lv===curLv()?' selected':''}>${esc(L.n)}</option>`).join('')}</select> ${tagH(p.soloBy==='user'?'user':'dft')}
+    <div class="rrow"><span class="rk">单人模式等级</span><select data-solo="1">${LEVELS.map(L=>`<option value="${L.lv}"${L.lv===curLv()?' selected':''}>${esc(L.n)}</option>`).join('')}</select>
       <span class="hint">${LV.tier} 阶 · 武学天赋 ${LV.wr} 重 · 判定抗性 ${LV.jr}%</span></div>
-    <div class="rrow"><span class="rk">武库</span><select data-calc="wk.pick"><option value=""${wkBy==='auto'?' selected':''}>按推算（现在是${WA.mode==='gen'?'通用':'属攻'}）</option><option value="gen"${wkBy==='user'&&c.wk.mode==='gen'?' selected':''}>通用（加外功）</option><option value="self"${wkBy==='user'&&c.wk.mode==='self'?' selected':''}>属攻（加${esc(sy)}）</option></select> ${tagH(wkBy)}
-      小 ${num('wk.min',c.wk.min,LV.wk.min)} ${fullTag(c.wk.min)} 大 ${num('wk.max',c.wk.max,LV.wk.max)} ${fullTag(c.wk.max)} 气血 ${num('wk.hp',c.wk.hp,LV.wk.hp)} ${fullTag(c.wk.hp)}
-      <div class="hint">${wkTxt}${wkBy==='user'&&c.wk.mode!==WA.mode?` · <b style="color:var(--copper)">按推算应该是${WA.mode==='gen'?'通用':'属攻'}</b>，你选的是${c.wk.mode==='gen'?'通用':'属攻'}（照你选的算）`:''}</div></div>
-    <div class="rrow"><span class="rk">叠音合计</span>小外攻 ${num('dy.minA',c.dy.minA,LV.dy.minA)} ${fullTag(c.dy.minA)} 大外攻 ${num('dy.maxA',c.dy.maxA,LV.dy.maxA)} ${fullTag(c.dy.maxA)} 气血 ${num('dy.hp',c.dy.hp,LV.dy.hp)} ${fullTag(c.dy.hp)} 外防 ${num('dy.def',c.dy.def,LV.dy.def)} ${fullTag(c.dy.def)}</div>
-    ${QQFIX?`<div class="rrow"><span class="rk">蹊跷</span>${tagH('dft')} 国际服 6 区（清河、开封、河西、不见山、皇宫、青州）：外攻 ${QQREG.filter(r=>r[6]).reduce((a,r)=>a+r[2],0)}~${QQREG.filter(r=>r[6]).reduce((a,r)=>a+r[3],0)}、气血 ${QQREG.filter(r=>r[6]).reduce((a,r)=>a+r[4],0)}、外防 ${QQREG.filter(r=>r[6]).reduce((a,r)=>a+r[5],0)} <span class="hint">（勾选先收起，升 19 级再看）</span></div>`:''}
-    ${QQFIX?'':`<div class="rrow"><span class="rk">蹊跷</span>${tagH(qqDft?'dft':'user')} ${QQREG.map(r=>`<label style="margin-right:10px"><input type="checkbox" data-calc="qqR.${r[0]}"${c.qqR&&c.qqR[r[0]]?' checked':''}>${esc(r[1])} <span class="hint">${r[2]}/${r[3]}</span></label>`).join('')}
-      <div class="hint">默认勾国际服 6 区；国服后来的区只有外攻数</div></div>`}
-    <div class="hint">武学在「配装」页的存档栏选（跟存档走）</div></div></div>`}
+    <div class="rrow"><span class="rk">武库</span><button class="mini" data-full="wk" title="填成 ${esc(LV.n)} 的满值">按满值</button> <select data-calc="wk.pick"><option value="gen"${mode==='gen'?' selected':''}>通用（加外功）</option><option value="self"${mode==='self'?' selected':''}>属攻（加${esc(sy)}）</option></select>
+      小 ${num('wk.min',c.wk.min,LV.wk.min)} 大 ${num('wk.max',c.wk.max,LV.wk.max)} 气血 ${num('wk.hp',c.wk.hp,LV.wk.hp)}${wkBad}</div>
+    <div class="rrow"><span class="rk">叠音合计</span><button class="mini" data-full="dy" title="填成 ${esc(LV.n)} 的满值">按满值</button> 小外攻 ${num('dy.minA',c.dy.minA,LV.dy.minA)} 大外攻 ${num('dy.maxA',c.dy.maxA,LV.dy.maxA)} 气血 ${num('dy.hp',c.dy.hp,LV.dy.hp)} 外防 ${num('dy.def',c.dy.def,LV.dy.def)}</div>
+    <div class="rrow"><span class="rk">蹊跷</span><button class="mini" data-qq="open">选区</button> ${on.length}/${QS.length} 区 · 外攻 ${fmt(sm(2),0)}~${fmt(sm(3),0)} · 气血 ${fmt(sm(4),0)} · 外防 ${fmt(sm(5),0)}</div>
+    <div class="hint">武学在「配装」页的存档栏选（跟存档走）</div></div></div>${pop}`}
+/* v313：蹊跷小窗的草稿（点「选区」时复制一份，按「确定」才存回角色） */
+let qqDraft=null;
 function panelBox(R,c){const open=D.opt.calcOpen=D.opt.calcOpen||{},all=!!D.opt.calcAll,d=divOf();
   const V=k=>{const r=R.find(x=>x.k===k);return r?r.val:0};
   const GRP=[['五维',['pTi','pJin','pYu','pMin','pShi']],['攻击',['maxA','minA','selfMax','selfMin']],['三率（白字 → 黄字）',['accW','critW','intentW','zjCrit','zjIntent']],['穿透',['pen','spen']],['气血 / 外防',['hp','def']]];
@@ -3022,8 +3030,8 @@ const SOLO={
 const WXR={13:{five:280,bx:327.38,bxM:654.76,atk:[98,196]},14:{five:300,bx:351.19,bxM:702.38,atk:[106,212]},15:{five:325,bx:375,bxM:750,atk:[114,228]},
  16:{five:365,bx:410.71,bxM:821.43,atk:[123,246]},17:{five:405,bx:440.48,bxM:880.95,atk:[133,266]},18:{five:432,bx:446.43,bxM:892.86,atk:[143,286]},
  19:{five:462,bx:446.43,bxM:892.86,atk:[153,306]},20:{five:492,bx:446.43,bxM:892.86,atk:[164,328]},21:{five:528,bx:446.43,bxM:892.86,atk:[176,352]}};
-/* v247（11-16 你定）：蹊跷的勾选先不显示，等升 19 级再看；先固定按国际服 6 区算（QQFIX），国服那几区不算 */
-const QQFIX=true;
+/* v247（11-16 你定）：蹊跷先固定按国际服 6 区算。v313（12-02 你定）：改成「选区」小窗自己勾（只列国际服 6 区，国服那几区不算），QQFIX 关掉 */
+const QQFIX=false;
 const QQREG=[['qinghe','清河',8,16,1500,12,1],['kaifeng','开封',16,24,2400,16,1],['hexi','河西',8,16,1650,10,1],['bujianshan','不见山',8,16,2100,8,1],
  ['huanggong','皇宫',4,8,500,4,1],['qingzhou','青州',4,8,500,4,1],
  ['huanggong2','皇宫（二）·国服',13.2,13.2,0,0,0],['jiazhong','夹钟下·国服',13.2,13.2,0,0,0],['ruibin','蕤宾上·国服',13.2,26.4,0,0,0],
@@ -5739,12 +5747,27 @@ $('school').onchange=e=>{D.opt.refSch=e.target.value;D.opt.refVar=null;render()}
 $('np').onchange=e=>{LO().np=e.target.value;render()};
 $('npBtn').onclick=()=>{LO().np=(LO().np||'boss')==='boss'?'pvp':'boss';render()};
 document.addEventListener('change',e=>{const q=e.target.closest('[data-solo]');if(!q)return;P().solo=+q.value;P().soloBy='user';D.opt.refVar=null;render()});
-$('basePanel').addEventListener('change',e=>{const q=e.target.closest('[data-calc]');if(!q)return;
+$('basePanel').addEventListener('change',e=>{const qc=e.target.closest('[data-qqc]');if(qc&&qqDraft){qqDraft[qc.dataset.qqc]=qc.checked;drawBase();return}
+  const q=e.target.closest('[data-calc]');if(!q)return;
   const c=calcCfg(),k=q.dataset.calc,[a,b]=k.split('.');
   const v=q.type==='checkbox'?q.checked:q.tagName==='SELECT'?q.value:(q.value===''?null:+q.value);
-  if(k==='wk.pick'){if(v){c.wk.by='user';c.wk.mode=v}else{c.wk.by='auto';delete c.wk.mode}render();return}   /* 方案 3c：你选过就照你的 */
+  if(k==='wk.pick'){if(v){c.wk.by='user';c.wk.mode=v}else{c.wk.by='auto';delete c.wk.mode}render();return}   /* 方案 3c：你选过就照你的（v313 起下拉只有通用 / 属攻） */
   if(b==null)c[a]=v;else{c[a]=c[a]||{};c[a][b]=v}render()});
-$('basePanel').addEventListener('click',e=>{const g=e.target.closest('[data-cg]');
+$('basePanel').addEventListener('click',e=>{
+  /* v313：按满值 / 蹊跷选区小窗 */
+  const fb=e.target.closest('[data-full]');
+  if(fb){const c=calcCfg(),LV=lvData();
+    if(fb.dataset.full==='wk')['min','max','hp'].forEach(k=>c.wk[k]=LV.wk[k]);
+    else ['minA','maxA','hp','def'].forEach(k=>c.dy[k]=LV.dy[k]);
+    render();return}
+  const qb=e.target.closest('[data-qq]');
+  if(qb){const a=qb.dataset.qq;
+    if(a==='bg'&&e.target!==qb)return;   // 点在小窗里面不算点背景
+    if(a==='open'){const c=calcCfg();qqDraft={};QQREG.forEach(r=>{if(r[6])qqDraft[r[0]]=!!(c.qqR&&c.qqR[r[0]])});drawBase();return}
+    if(a==='all'){QQREG.forEach(r=>{if(r[6])qqDraft[r[0]]=true});drawBase();return}
+    if(a==='ok'){const c=calcCfg();c.qqR=Object.assign({},c.qqR,qqDraft);qqDraft=null;render();return}
+    qqDraft=null;drawBase();return}   // 取消 / 点背景
+  const g=e.target.closest('[data-cg]');
   if(g){const H=D.opt.calcGrpHid=D.opt.calcGrpHid||{'五维':1,'穿透':1,'气血 / 外防':1};H[g.dataset.cg]=H[g.dataset.cg]?0:1;drawBase();save();return}
   const b=e.target.closest('[data-cq],[data-cqall]');if(!b)return;
   if(b.dataset.cqall){D.opt.calcAll=!D.opt.calcAll}else{const o=D.opt.calcOpen=D.opt.calcOpen||{};o[b.dataset.cq]=!o[b.dataset.cq]}
@@ -6018,6 +6041,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v312。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v313。
 </footer>
 </html>
