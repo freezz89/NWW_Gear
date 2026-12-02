@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
 <title>寒雨藏锋阁</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +45,7 @@ select,input[type=number],input[type=text]{font:inherit;font-size:13px;color:var
   border:1px solid var(--line);border-radius:5px;padding:4px 6px;max-width:100%}
 input[type=number]{width:72px;font-family:var(--f-num)}
 select{max-width:260px}
+select.xqP,option.xqP{color:var(--violet)}select.xqG,option.xqG{color:var(--gold)}select.xqB,option.xqB{color:var(--blue)}select.xqP option[value=""],select.xqG option[value=""],select.xqB option[value=""]{color:var(--fg)}   /* v308 心法品质色 */
 button{font:inherit;font-size:13px;cursor:pointer;border-radius:5px;padding:5px 10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
 button.p{background:var(--jade);border-color:var(--jade);color:var(--surface);font-weight:700}
 button:hover{border-color:var(--jade)}
@@ -280,8 +283,6 @@ button.mini.p{background:var(--jade);border-color:var(--jade);color:var(--surfac
 .impL b{color:var(--muted);font-weight:500;margin-right:2px}
 .impW{color:var(--bad);font-size:12px;margin-top:4px}
 .impI{color:var(--muted);font-size:12px;margin-top:4px}
-.impBan{border:1px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.7}
-.impBan button{margin:0 4px}
 .libBan{border:1px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:13px;line-height:1.7}
 .libBan.warn{border-color:var(--gold);background:var(--gold-soft)}
 .libBan button{margin:0 4px}
@@ -338,7 +339,13 @@ body.noRole .page[data-pg=set]>*:not(#profForm),body.noRole .page[data-pg=lib]>*
 .lrow[open]>summary{border-bottom:1px solid var(--line)}
 .lrow>.item{border:0;box-shadow:none;max-width:620px}
 .qcPickRow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:2px 0 9px}.qcPickRow select{max-width:100%}
-/* v304（12-01 你确认）：武学顺序 = [主武器的武学, 副武器的武学]。破竹风、破竹尘、牵丝翊、牵丝霖 四个以前写反了（定音的武学名单跟着错），对调；旧存档还是旧默认顺序的自动对调
+/* v310（12-01 你定 A，小红书各流派精准）：100 阶精准线按流派分 —— 输出流派 99.5（= 100，差一点点不算没到）；裂石钧·双切 94；鸣金虹、鸣金影、牵丝霖·纯奶 83；坦克套 98
+   v309（12-01 你要）：心法下拉去掉「紫色 / 金色 / 蓝色心法」三行分组标题，只靠颜色分
+   v308（12-01 你要）：心法下拉按品质分组排（紫 → 金 → 蓝），同品质按属性：外功（最大+最小 → 最大 → 最小）→ 防御 → 气血 → 三率 → 属攻；名字按品质上色
+   v307（12-01 你定）：破竹风加小流派（不公开的小流派）（国服坦克小流派配比照抄，只当参考）；坦克小流派、坦克小流派的第三条防御 = 御，体当替补（算合格、不算废，换成御才完美）；坦克小流派腕甲那格体改会心（会心 8）
+   v306（12-01 你定 A）：裂石威加小流派（不公开的小流派）（主双刀泥犁三垢 + 副陌刀嗟夫刀法；每件 3 条防御 + 三率够线），新增存档选它就带上武学 / 心法 / 套装
+   v305（12-01 你定）：存档的武器跟着它选的主 / 副武学走（例：主 泥犁三垢 + 副 嗟夫刀法 → 双刀 + 陌刀），本系按主武学 —— 不另做流派
+   v304（12-01 你确认）：武学顺序 = [主武器的武学, 副武器的武学]。破竹风、破竹尘、牵丝翊、牵丝霖 四个以前写反了（定音的武学名单跟着错），对调；旧存档还是旧默认顺序的自动对调
    v303（12-01 你发现）：武器的编号和装备库分组名按这把武器自己的类型（it.wp）写；防具「定音 ◯◯武学」按角色本身流派写 —— 以前都跟着当前存档的流派走，切到破竹风存档时陌刀全显示成「双刀#n」、防具定音变「双刀武学」
    v302（12-01 你定）：精简列表的词条重排 —— 胚固定第一，4 条律按 必须 → 神力 → 其他要的 → 灰 → 废 排；每行各栏对齐（胚在同一个位置）
    v301（12-01 你发现肉坦已有完美环还劝换）：那格穿着「完美[转]」且成色更高时，「也用得上 / 适合 / 扔的理由」都不劝顶掉它
@@ -591,7 +598,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v304';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v312';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -1023,6 +1030,17 @@ const SCH=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
    if(S[id].vars.some(v=>v.n===n||v.L===L))return;
    S[id].vars.push({n,set,bow,xf,L,note:'国际服 100 阶毕业配装'})});
 })();
+/* v310（12-01 你定 A）：100 阶精准线按流派分。依据：小红书国服 115 阶面板 / 配比表（陈愉 11-07、11-12，寒姨很暖 10-22、10-26），待验证；总档第十章 1。
+   输出流派 99.5（资料写 100 / 99+ / 99.8，多一条就溢出，所以 99.5 起算到线）；双切看最终会心，精准 94+；会意流（鸣金虹、鸣金影）和纯奶 83（82+）；坦克套你定 98。
+   只改 100 阶这一档（105 / 110 / 115 的国服表照旧）。 */
+(function(){const S=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
+ const A={lsw:99.5,lsj:99.5,mjh:83,mjy:83,pzf:99.5,pzc:99.5,pzy:99.5,pzz:99.5,qsy:99.5,qsyi:99.5};
+ Object.entries(A).forEach(([id,a])=>{if(S[id])S[id].tgt={...(S[id].tgt||{}),acc:a}});
+ const V=(id,n,a)=>{const v=S[id]&&S[id].vars.find(x=>x.n===n);if(v)v.tgt={...(v.tgt||{}),acc:a}};
+ /* 坦克套 98：裂石威名字带「坦」或自带武学的小流派（肉坦系列、自带双刀陌刀那套），以及带「体当御替补」的那套 */
+ Object.values(S).forEach(sc=>sc.vars.forEach(v=>{if((sc.id==='lsw'&&(/坦/.test(v.n)||v.wx))||(v.ok||[]).includes('ti'))v.tgt={...(v.tgt||{}),acc:98}}));
+ V('lsj','会心双小外·混合',94);V('qsl','奶妈·浣花',83);
+})();
 const LV={g100:'100级·毕业线',g100j:'100级·机甲线',g105:'105级·毕业线',g105j:'105级·机甲线',
           g110:'110级·毕业线（只验词条）',g115:'115级·机甲线（只验词条）'};
 /* 等级 → 配装档位。选了 110，上面「参考毕业面板」就只列 110 的那几套，
@@ -1081,7 +1099,7 @@ function newLo(k){let s0=sc0(),n=k,sch=null;
   const v=s0.vars.find(x=>x.n===n)||s0.vars[0];
   return {...(sch&&sch!==(P().school||'lsw')?{sch}:{}),vn:v?v.n:k,v:v?s0.vars.indexOf(v):0,np:'pvp',
     sets:{a:(v&&SETKEY[v.set])||'none',d:(v&&SETKEY[v.setD])||'none',b:(v&&BOWKEY[v.bow])||'none'},
-    xf:((v&&v.xf)||['','','','']).slice(),wx:(WXSCH[sch||P().school||'lsw']||['','']).slice(),w13:[false,false],equip:{}}}
+    xf:((v&&v.xf)||['','','','']).slice(),wx:((v&&v.wx)||WXSCH[sch||P().school||'lsw']||['','']).slice(),w13:[false,false],equip:{}}}   // v306：小流派自带武学（坦克小流派）
 const loSch=k=>{const L=(P().lo||{})[k];return (L&&L.sch)||P().school||'lsw'};
 /* 存档的武学：旧存档没有 → 角色设置里那两门属于本流派就沿用，否则按流派默认 */
 function loWx(){const L=LO(),sid=sc().id,def=WXSCH[sid]||['',''];
@@ -1181,7 +1199,18 @@ function ensureProf(){if(!D||typeof D!=='object')D={};
   return false}
 function libBan(html,kind){const el=$('libBan');if(!el)return;el.dataset.lb=(typeof LOCALBAN!=='undefined'&&html===LOCALBAN)?'1':'';el.style.display=html?'':'none';el.className='libBan'+(kind?' '+kind:'');el.innerHTML=html||''}
 const P=()=>D.profiles[D.pid]||{};
-const sc=()=>{if(SCHOV)return SCH[SCHOV]||SCH.lsw;const p=P(),l=(p.lo||{})[p.active];return SCH[(l&&l.sch)||p.school||'lsw']||SCH.lsw};
+const sc=()=>{if(SCHOV)return SCH[SCHOV]||SCH.lsw;const p=P(),l=(p.lo||{})[p.active];return scOv(SCH[(l&&l.sch)||p.school||'lsw']||SCH.lsw,l)};
+/* v305（12-01 你定：坦克小流派这类特殊打法「直接放在存档那边」，不另做流派）：
+   存档选的主 / 副武学不是这个流派的那两门时，武器跟着武学走（WXSCH 反查：泥犁三垢 → 双刀、嗟夫刀法 → 陌刀），本系按主武学的系；
+   其余（小流派、三率线、心法默认…）照这个存档的流派。回传的是「这个流派换了两把武器」的派生对象（原型链指向原流派），比较流派一律比 .id。 */
+const SCOV={};let WX2WP=null;
+function wx2wp(){if(WX2WP)return WX2WP;WX2WP={};SCHOOLS.forEach(s=>{const a=WXSCH[s.id]||[];if(a[0]&&!WX2WP[a[0]])WX2WP[a[0]]=s.w1;if(a[1]&&!WX2WP[a[1]])WX2WP[a[1]]=s.w2});return WX2WP}
+function scOv(b,l){const wx=l&&Array.isArray(l.wx)?l.wx:null;if(!wx||!wx[0]||!wx[1])return b;
+  const m=wx2wp(),w1=m[wx[0]],w2=m[wx[1]];if(!w1||!w2||w1===w2||(wSame(w1,b.w1)&&wSame(w2,b.w2)))return b;
+  const sys=(typeof WXT!=='undefined'&&WXT[wx[0]]&&WXT[wx[0]].sy)||b.sys,k=b.id+'|'+w1+'|'+w2+'|'+sys;
+  return SCOV[k]||(SCOV[k]=Object.assign(Object.create(b),{w1,w2,sys,ovOf:b.id}))}
+/* 这套存档两把武器各自的武学（定音技能名单、导入认定音用）：换了武器的存档按它自己选的，其余按流派默认 */
+const scArts=()=>{const s=sc();if(s.ovOf){const l=(P().lo||{})[P().active];return ((l&&l.wx)||[]).slice()}return (WXSCH[s.id]||[]).slice()};
 /* 顶部「参考流派」只管参考面板，跟存档完全脱钩（用户 2026-11-03） */
 const refSc=()=>SCH[D.opt.refSch]||sc();
 const LO=()=>{const p=P();p.lo=p.lo||{};const list=loList();
@@ -1197,7 +1226,7 @@ function curVar(){const L=LO(),vs=sc().vars;
   return Math.min(L.v||0,vs.length-1)}
 const curVarSafe=()=>{const i=curVar();return i<0?0:i};
 const curV=()=>sc().vars[curVarSafe()];
-const refVar=()=>{const r=D.opt.refVar,rs=refSc();return (r==null||r>=rs.vars.length)?(rs===sc()?curVarSafe():0):r};
+const refVar=()=>{const r=D.opt.refVar,rs=refSc();return (r==null||r>=rs.vars.length)?(rs.id===sc().id?curVarSafe():0):r};
 const refV=()=>refSc().vars[refVar()];
 const tg=ref=>{const lv=LVK(),s=ref?refSc():sc(),v=ref?refV():curV();
   let o={...(s.tgt||{}),...(v.tgt||{})};
@@ -1214,7 +1243,7 @@ const slotName=k=>k==='dao'?sc().w1:k==='qiang'?sc().w2:SLOTN[k];
 const DYSKILL=["悬锋取月·轻重击派生增伤", "拨山取月枪·武学技增伤", "拨山取月枪·特殊技增伤", "悬身断水·浓醺技能增伤", "醉梦游春·武学技增伤", "醉梦游春·特殊技增伤", "九曲惊神枪·蓄力技增伤", "九曲惊神枪·武学技增伤", "天志垂象·蓄力技增伤", "天志垂象·轻击及派生技增伤", "天志垂象·武学技增伤", "泥犁三垢·强效轻击增伤", "泥犁三垢·武学技增伤", "泥犁三垢·特殊技增伤", "青山执笔·蓄力技增伤", "青山执笔·特殊及追击技增伤", "决狱悬锋枪·武学技增伤", "决狱悬锋枪·特殊技增伤", "粟子游尘·武学技增伤", "粟子游尘·鼠鼠增伤", "文动霓裳·轻重击及派生增伤", "文动霓裳·武学技增伤", "文动霓裳·特殊技增伤", "无名枪法·蓄力技增伤", "无名枪法·特殊技增伤", "无名剑法·蓄力技增伤", "无名剑法·武学技增伤", "无名剑法·特殊技增伤", "明川药典·治疗技增疗", "明川药典·武学技增疗", "明川药典·特殊技增疗", "十方破阵·蓄力技增伤", "十方破阵·武学技增伤", "断水双诀·轻击增伤", "断水双诀·武学技增伤", "千机索天·重击增伤", "千机索天·特殊技增伤", "悬身拳法·武学技增伤", "悬身拳法·特殊技增伤", "斩雪刀法·蓄力技增伤", "斩雪刀法·武学技增伤", "斩雪刀法·轻重击派生技增伤", "千香引魂蛊·武学技增疗", "千香引魂蛊·特殊技增疗", "八方风雷枪·蓄力技增伤", "八方风雷枪·特殊技增伤", "积矩九剑·流血增伤", "积矩九剑·武学技增伤", "积矩九剑·特殊技增伤", "嗟夫刀法·蓄力技增伤", "嗟夫刀法·护盾增效", "嗟夫刀法·特殊技增伤", "粟子行云·蓄力技增伤", "粟子行云·武学技增伤", "粟子行云·特殊技增伤", "九重春色·轻重击及派生增伤", "九重春色·武学技增伤", "九重春色·高频弹道增伤", "杏游草野·重击及派生技增伤", "杏游草野·武学技增伤"];
 const DYCOMBO={'悬身断水':'悬身拳法','悬锋取月':'决狱悬锋枪'};       // 两门合写的那条：算在哪个流派（按这门武学找）
 const dyNorm=x=>String(x||'').replace(/[・･•∙‧]/g,'·').replace(/\s+/g,'');
-function dySkills(t){const s0=sc(),sid=Object.keys(SCH).find(k=>SCH[k]===s0),arts=WXSCH[sid]||[];
+function dySkills(t){const arts=scArts();
   const mine=DYSKILL.filter(n=>{const a=n.split('·')[0];return arts.includes(a)||arts.includes(DYCOMBO[a])});
   if(t!=='skill'&&t!=='skill2')return [];
   const a=arts[t==='skill2'?1:0];
@@ -1465,7 +1494,7 @@ const RN3={acc:'精准',crit:'会心',intent:'会意'};
 const rnTxt=rn=>rn.up.map(r=>RN3[r]+' '+fmt(rn.Y0[r],1)+'→'+fmt(rn.Y1[r],1)+'（线 '+rn.t[r]+'）').join('、');
 /* ⑩⑪ 防具的定音：记了是哪个武学的技能、这套的流派用不到，而且排在前面、也挂着它的页签没有要这个定音 → 提示重调 */
 function dyHint(it){if(!it||!ARMSLOT.has(it.slot)||!it.dy||!it.dy.n)return '';
-  const art0=String(it.dy.n).split('·')[0],art=DYCOMBO[art0]||art0,sid=Object.keys(SCH).find(k=>SCH[k]===sc()),mine=WXSCH[sid]||[];
+  const art0=String(it.dy.n).split('·')[0],art=DYCOMBO[art0]||art0,mine=scArts();
   if(mine.includes(art)||mine.includes(art0))return '';
   const tabs=loList().map(x=>x[0]),me=tabs.indexOf(P().active);
   if(wornTabs(it.id).some(k=>tabs.indexOf(k)<me&&(WXSCH[loSch(k)]||[]).some(a=>a===art||a===art0)))return '';
@@ -1857,7 +1886,7 @@ function fullSim(o){
   }}
 function idealOf(vi){
   const v=sc().vars[Math.min(vi,sc().vars.length-1)];
-  if(!v.want)return layoutOf(vi);
+  if(!v.want||v.cwL)return layoutOf(vi);   // v305：存档自带长相（cw.L）就照它
   const key=sc().id+'|'+vi+'|'+(LO().np||'boss');
   if(idealCache[key])return idealCache[key];
   const W={...wantOf(vi)},o={};
@@ -2385,12 +2414,12 @@ function drawTop(){
   $('lvT').value=curLv();
   // 「参考毕业面板」只列当前等级那一档的配装；没有就退回全部，并说明
   const tier=tierOfLv(LVK()),pick=varsOfTier(refSc(),tier);
-  const hasXf=v=>(v.xf||[]).some(x=>x);let list=(pick.length?pick:refSc().vars.map((v,i)=>({v,i}))).filter(x=>!x.v.cwOwn||(refSc()===sc()&&x.i===curVarSafe()));const l2=list.filter(x=>hasXf(x.v)||(refSc()===sc()&&x.i===curVarSafe()));if(l2.length)list=l2;
-  {const l3=list.filter(x=>!vHid(refSc(),x.v)||x.i===refVar()||(refSc()===sc()&&x.i===curVarSafe()));if(l3.length)list=l3}
+  const hasXf=v=>(v.xf||[]).some(x=>x);let list=(pick.length?pick:refSc().vars.map((v,i)=>({v,i}))).filter(x=>!x.v.cwOwn||(refSc().id===sc().id&&x.i===curVarSafe()));const l2=list.filter(x=>hasXf(x.v)||(refSc().id===sc().id&&x.i===curVarSafe()));if(l2.length)list=l2;
+  {const l3=list.filter(x=>!vHid(refSc(),x.v)||x.i===refVar()||(refSc().id===sc().id&&x.i===curVarSafe()));if(l3.length)list=l3}
   $('refVar').innerHTML=list.map(x=>`<option value="${x.i}">${esc(VLBL(x.v))}</option>`).join('');
   // 参考默认跟着当前存档走；当前存档不在这一档，才退回这一档的第一套
   if(!list.some(x=>x.i===refVar()))
-    D.opt.refVar=(refSc()===sc()&&list.some(x=>x.i===curVarSafe()))?curVarSafe():list[0].i;
+    D.opt.refVar=(refSc().id===sc().id&&list.some(x=>x.i===curVarSafe()))?curVarSafe():list[0].i;
   $('refVar').value=refVar();
   $('refVar').title=pick.length?`这一档有 ${pick.length} 套配比`
     :`${tier} 阶还没录配比，先按现有的看`;
@@ -2443,8 +2472,8 @@ function drawSets(){
   {const LW=loWx(),wo='<option value="">（不选）</option>'+Object.keys(WXT).map(w=>csOpt(w,w,w+(WXT[w].f?'':'（天赋未录）'))).join('');
    [0,1].forEach(i=>{const el=$('wx'+i);el.innerHTML=wo;el.value=LW.wx[i]||'';csSel(el)})}
   const xf=L.xf&&L.xf.length?L.xf:(L.xf=(curV().xf||['','','','']).slice());
-  const opts='<option value="">（空）</option>'+XINFA.map(n=>csOpt(n,n,n+(XFNOTE[n]?' · '+xfText(n):''))).join('');
-  [0,1,2,3].forEach(i=>{const el=$('xf'+i);el.innerHTML=opts;el.value=xf[i]||'';csSel(el)});
+  const opts='<option value="">（空）</option>'+xfGrp(n=>csOpt(n,n,n+(XFNOTE[n]?' · '+xfText(n):'')));   // v308：按品质 / 属性排、上色
+  [0,1,2,3].forEach(i=>{const el=$('xf'+i);el.innerHTML=opts;el.value=xf[i]||'';csSel(el);xfPaint(el)});
   {const ok=xfUndoOK();if(!ok)XFU=null;$('xfUndo').style.display=ok?'':'none'}
   $('xfReset').textContent=v.own?'恢复我的配置':'毕业套推荐';$('xfReset').title='心法、武学、套装、弓恢复成「'+v.n+'」的推荐';
   const bad=curVar()<0?LO().vn:null;
@@ -2468,7 +2497,7 @@ function drawGrad(){{const gs=$('gradSec');if(gs&&!gs.__ui){gs.__ui=1;gs.open=ui
     +g('外功穿透',t.pen)+g('防具定音',t.dySkill,'%'))
     +(()=>{const xf=[0,1,2,3].map(i=>(v.xf&&v.xf[i])||'--'),st=v.set||'--';
       return `<br><span class="g">武学心法 <b>${xf.map(esc).join(' · ')}</b></span><span class="g">套装 <b>${esc(st)}</b></span>`+((xf.includes('--')||st==='--')?'<span class="hint">（-- 表示待定）</span>':'')})()
-    +((refSc()!==sc()||refVar()!==curVarSafe())?`<span class="hint">（只是参考，不影响存档；下面验货按 ${esc(sc().n)}·${esc(curV().n)} 算）</span>`:'')
+    +((refSc().id!==sc().id||refVar()!==curVarSafe())?`<span class="hint">（只是参考，不影响存档；下面验货按 ${esc(sc().n)}·${esc(curV().n)} 算）</span>`:'')
     +(noNum?`<span class="hint" style="color:var(--bad)"> · 110 阶的<b>数值目标还没有</b>，这一档只验词条 —— 下面验货清单照常用</span>`:'');
   /* 精简版（用户 2026-11-03）：只列名字，具体怎么转、为什么到装备卡片和废词条那边看 */
   const cy2=[],mk2=[],Lt=lvNum(LVK());
@@ -2587,12 +2616,12 @@ function cwHTML(st){const sum=cwSum(st.want),W=st.want;
     return `<tr><th>${esc(g)}</th><td>${ks.map(cell).join('')}</td><td class="cwS">${sub||''}</td></tr>`}).join('');
   const txt=[...CWG.flatMap(g=>g[1]),...extra].filter(k=>W[k]).map(k=>(CWS[k]||k)+W[k]).join(' ');
   const wxO=w=>'<option value="">（不选）</option>'+Object.keys(WXT).map(x=>`<option value="${esc(x)}"${x===w?' selected':''}>${esc(x)}${WXT[x].f?'':'（天赋未录）'}</option>`).join('');
-  const xfO=x=>'<option value="">（空）</option>'+XINFA.map(n=>`<option value="${esc(n)}"${n===x?' selected':''}>${esc(n)}</option>`).join('');
+  const xfO=x=>'<option value="">（空）</option>'+xfGrp(n=>`<option value="${esc(n)}"${n===x?' selected':''}>${esc(n)}</option>`);   // v308
   const xf=st.xf||['','','',''],wx=st.wx||['',''];
   const top=st.inline?'':`<div class="cwBlk"><div class="cwH">武学 · 心法</div>
     <div class="cwG2">
       <label class="cwS2"><span>主武学</span><select data-cwwx="0">${wxO(wx[0])}</select></label><label class="cwS2"><span>副武学</span><select data-cwwx="1">${wxO(wx[1])}</select></label>
-      ${[0,1,2,3].map(i=>`<label class="cwS2"><span>心法${i+1}</span><select data-cwxf="${i}">${xfO(xf[i])}</select></label>`).join('')}
+      ${[0,1,2,3].map(i=>`<label class="cwS2"><span>心法${i+1}</span><select class="${xfCls(xf[i])}" data-cwxf="${i}">${xfO(xf[i])}</select></label>`).join('')}
       <span></span><div style="text-align:right"><button class="mini" id="cwRec" title="心法、套装、弓恢复成「${esc(st.base)}」的毕业套推荐">毕业套推荐</button></div>
     </div></div>`;
   return top+`<div class="cwBlk"${st.inline?' style="margin-top:4px"':''}>${st.inline?'':'<div class="cwH">自定义词条配比</div>'}
@@ -3000,7 +3029,6 @@ const QQREG=[['qinghe','清河',8,16,1500,12,1],['kaifeng','开封',16,24,2400,1
  ['huanggong2','皇宫（二）·国服',13.2,13.2,0,0,0],['jiazhong','夹钟下·国服',13.2,13.2,0,0,0],['ruibin','蕤宾上·国服',13.2,26.4,0,0,0],
  ['jiangnan','江南·国服',24,36,0,0,0],['hangzhouxi','杭州西·国服',12,12,0,0,0],['hangzhou','杭州全·国服',13.2,26.4,0,0,0]];
 const LEVELS=[...Object.keys(SOLO).map(k=>({lv:+k,n:SOLO[k].n,col:'L'+k,closed:false}))];
-const lvOfCol=col=>LEVELS.find(x=>x.col===col)||null;
 const curLv=()=>soloOf(P());
 const lvData=()=>SOLO[curLv()]||SOLO[18];
 /* v234（审查 #11）：单人模式等级是角色上唯一的「级别」设置（p.solo，17~25）。
@@ -3081,6 +3109,17 @@ const XFLV={'移经易武':{selfMax:[39.8,42.9,46.3,49.9,53.9,57.7,61.9,66.4,71.
    外功穿透 pen / 外功抗性 res / 属攻穿透 spen=[系, 数值]）、随等级那条加到哪里 lv.add（数值在 XFLV，按单人等级取）、属攻卡的系 lv.sy。
    从卡面说明一次性整理出来；计算只读这张表，XFNOTE 只用来显示 */
 const XFT={"易水歌":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["maxA","minA"]}},"山河绝韵":{"q":"金","fx":{"cdmg":4.4},"lv":{"add":["crit"]}},"丹心篆":{"q":"紫","fx":{},"lv":{"add":["hp"]}},"磐石诀":{"q":"紫","fx":{},"lv":{"add":["hp"]}},"困兽心经":{"q":"紫","fx":{"res":5.1},"lv":{"add":["hp"]}},"怒斩马":{"q":"紫","fx":{"res":5.1},"lv":{"add":["def"]}},"铁身诀":{"q":"蓝","fx":{"res":4.5},"lv":{"add":["def"]}},"明晦同尘":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["maxA","minA"]}},"无名心法":{"q":"金","fx":{"zjIntent":2.3},"lv":{"add":["maxA"]}},"征人归":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["minA"]}},"杏花不见":{"q":"紫","fx":{},"lv":{"add":["selfMin"],"sy":"牵丝"}},"忘川绝响":{"q":"金","fx":{"cdmg":4.4},"lv":{"add":["crit"]}},"晚雪间":{"q":"蓝","fx":{"res":4.5},"lv":{"add":["hp"]}},"四时无常":{"q":"金","fx":{},"lv":{"add":["maxA","minA"]}},"威猛歌":{"q":"紫","fx":{"admg":5.2},"lv":{"add":["intent"]}},"千山法":{"q":"紫","fx":{"spen":["鸣金",6]},"lv":{"add":["selfMax","selfMin"],"sy":"鸣金"}},"剑气纵横":{"q":"金","fx":{"zjIntent":2.3},"lv":{"add":["maxA"]}},"逐狼心经":{"q":"紫","fx":{"admg":5.2},"lv":{"add":["intent"]}},"凝神章":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["maxA","minA"]}},"断石之构":{"q":"紫","fx":{"zjCrit":4.1},"lv":{"add":["acc"]}},"抗造大法":{"q":"紫","fx":{"spen":["裂石",6]},"lv":{"add":["selfMax","selfMin"],"sy":"裂石"}},"霜天白夜":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["minA"]}},"穿喉诀":{"q":"紫","fx":{"spen":["裂石",6]},"lv":{"add":["selfMax","selfMin"],"sy":"裂石"}},"孤忠不辞":{"q":"紫","fx":{"cdmg":4},"lv":{"add":["crit"]}},"千营一呼":{"q":"金","fx":{},"lv":{"add":["crit"]}},"绳舟行木":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["minA"]}},"所恨年年":{"q":"紫","fx":{},"lv":{"add":["acc"]}},"大唐歌":{"q":"紫","fx":{"cdmg":4},"lv":{"add":["acc"]}},"心弥泥鱼":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["minA"]}},"极乐泣血":{"q":"蓝","fx":{"cdmg":3.5},"lv":{"add":["maxA"]}},"扶摇直上":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["minA"]}},"擒天势":{"q":"紫","fx":{"cdmg":4},"lv":{"add":["crit"]}},"三穷致知":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"君臣药":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["crit"]}},"千丝蛊":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"花上月令":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["crit"]}},"春雷篇":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"纵地摘星":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["maxA","minA"]}},"一醉千秋":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["minA"]}},"飞仙醉言":{"q":"紫","fx":{"cdmg":4},"lv":{"add":["crit"]}},"燕别云岫":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"沙摆尾":{"q":"蓝","fx":{},"lv":{"add":["def"]}},"山月无影":{"q":"蓝","fx":{},"lv":{"add":["minA"]}},"生龙活虎":{"q":"蓝","fx":{},"lv":{"add":["hp"]}},"大卷微身":{"q":"紫","fx":{"spen":["无相",6]},"lv":{"add":["selfMax","selfMin"],"sy":"无相"}},"寸草心":{"q":"紫","fx":{"spen":["无相",6]},"lv":{"add":["selfMax","selfMin"],"sy":"无相"}},"相和歌":{"q":"金","fx":{"zjCrit":4.6},"lv":{"add":["minA"]}},"弦墨篇":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"风知意":{"q":"紫","fx":{"cdmg":4},"lv":{"add":["crit"]}},"天行健":{"q":"紫","fx":{"spen":["无相",6]},"lv":{"add":["selfMax","selfMin"],"sy":"无相"}},"灯儿亮":{"q":"紫","fx":{"spen":["破竹",6]},"lv":{"add":["selfMin"],"sy":"破竹"}},"沧浪剑诀":{"q":"紫","fx":{"spen":["破竹",6]},"lv":{"add":["selfMin"],"sy":"破竹"}},"指玄篇注":{"q":"紫","fx":{},"lv":{"add":["crit"]}},"移经易武":{"q":"紫","fx":{},"lv":{"add":["selfMax"],"sy":"鸣金"}},"燎原星火":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"长生无相":{"q":"紫","fx":{"pen":5.1},"lv":{"add":["maxA"]}},"归燕经":{"q":"紫","fx":{},"lv":{"add":["hp"]}},"葫芦飞飞":{"q":"紫","fx":{"spen":["牵丝",6]},"lv":{"add":["acc"]}},"婆娑影":{"q":"紫","fx":{},"lv":{"add":["acc"]}},"燎原踏":{"q":"紫","fx":{},"lv":{"add":["maxA","minA"]}},"浮梁一夜":{"q":"紫","fx":{"admg":5.2},"lv":{"add":["intent"]}},"明非通判":{"q":"紫","fx":{"pen":2},"lv":{"add":["maxA","minA"]}},"神断青锋":{"q":"金","fx":{"zjIntent":2.3},"lv":{"add":["maxA"]}},"岁星窃桃":{"q":"紫","fx":{"spen":["无相",6]},"lv":{"add":["selfMax","selfMin"],"sy":"无相"}},"月涌方圆":{"q":"金","fx":{"zjIntent":2.3},"lv":{"add":["maxA"]}}};
+/* v308（12-01 你要）：心法下拉排序 + 上色。品质 紫 → 金 → 蓝；同品质按「随赛季」那条加什么：外功（最大+最小 → 最大 → 最小）→ 防御 → 气血 → 三率 → 属攻（带系的、加本系属攻的）；再按原顺序 */
+const XFQC={'紫':'xqP','金':'xqG','蓝':'xqB'};
+const xfCat=n=>{const l=(XFT[n]||{}).lv||{},a=l.add||[];if(l.sy||a.some(k=>/^self/.test(k)))return 6;
+  if(a.includes('maxA')&&a.includes('minA'))return 0;if(a.includes('maxA'))return 1;if(a.includes('minA'))return 2;if(a.includes('def'))return 3;if(a.includes('hp'))return 4;return 5};
+const xfQn=n=>({'紫':0,'金':1,'蓝':2})[(XFT[n]||{}).q];
+const XFORD=XINFA.map((n,i)=>[n,i]).sort((x,y)=>((xfQn(x[0])??3)-(xfQn(y[0])??3))||(xfCat(x[0])-xfCat(y[0]))||(x[1]-y[1])).map(x=>x[0]);
+const xfCls=n=>XFQC[(XFT[n]||{}).q]||'';
+/* mk(n) 给一个 <option …>；按 XFORD 顺序、加品质色。v309 起不包 optgroup（你说有颜色就够，不要分组标题） */
+const xfGrp=mk=>XFORD.map(n=>{const c=xfCls(n);return c?mk(n).replace('<option ','<option class="'+c+'" '):mk(n)}).join('');
+const xfPaint=el=>{if(!el)return;el.classList.remove('xqP','xqG','xqB');const c=xfCls(el.value);if(c)el.classList.add(c)};
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('#xf0,#xf1,#xf2,#xf3,[data-cwxf],[data-smxf]'))xfPaint(t)},true);
 /* 套装二件套数值 17~25 级（四件套面板数值=二件套，额外效果是战斗效果，见总档 13） */
 const SETLV={'易相':{en:'Formbend',def:[39,45.4,45.4,52.8,52.8,60.6,60.6,69.8,69.8]},
  '桂月':{en:'Moonflare',hp:[2960,3440,3440,4000,4000,4620,4620,5300,5300]},
@@ -3756,7 +3795,7 @@ function applyCustom(){
         note:'你自己录入的毕业词条单'})})});
   own.forEach(([sid,n,cw])=>{const sh=SCH[sid];if(!sh||sh.vars.some(v=>v.n===n))return;
     const b=sh.vars.find(v=>!v.cu&&v.n===cw.base)||sh.vars[0];
-    const v={...b,n,cu:1,cwOwn:1,base:b.n,want:{...cw.want},note:'这个存档自己定的毕业词条配比（从「'+b.n+'」改的）'};delete v.L;delete v.own;delete v.setOwn;
+    const v={...b,n,cu:1,cwOwn:1,base:b.n,want:{...cw.want},note:'这个存档自己定的毕业词条配比（从「'+b.n+'」改的）'};if(cw.L&&typeof cw.L==='string'&&cw.L.split(' ').length===8){v.L=cw.L;v.cwL=1}else{delete v.L;delete v.cwL}   // v305：存档也可以带满配长相（L 串），例：坦克小流派delete v.own;delete v.setOwn;
     sh.vars.push(v)})}
 const CVF=[['maxA','最大外功'],['minA','最小外功'],['selfMax','本系属攻（武器=无相）'],['crit','会心率'],['jin','劲'],['min','敏'],
   ['shi','势'],['acc','精准率'],['intent','会意率'],['dmgW','本流派武学增伤'],['dmgW2','第二武器武学增伤'],['all','全武学增效'],
@@ -3824,7 +3863,7 @@ function drawSim(){
   if(!list.some(x=>x[0]===String(S.vn)))S.vn=list.length?list[0][0]:'0';
   const key=S.sid+'|'+S.vn;
   if(S.key!==key){S.key=key;simDefaults(S,sh)}
-  const xfOpt='<option value="">（空）</option>'+XINFA.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  const xfOpt='<option value="">（空）</option>'+xfGrp(n=>`<option value="${esc(n)}">${esc(n)}</option>`);   // v308
   const wxOpt='<option value="">（不选）</option>'+Object.keys(WXT).map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('');
   const o={sid:S.sid,cy:!!S.cy,xf:S.xf,sets:S.sets,wx:S.wx};
   o.vi=+S.vn;
@@ -3846,7 +3885,7 @@ function drawSim(){
       <span class="hint">武学</span>${[0,1].map(i=>`<select data-smwx="${i}">${wxOpt}</select>`).join('')}
     </div>
     <div style="margin-top:10px">${body}</div>`;
-  [0,1,2,3].forEach(i=>{const el=$('smBox').querySelector(`[data-smxf="${i}"]`);if(el)el.value=S.xf[i]||''});
+  [0,1,2,3].forEach(i=>{const el=$('smBox').querySelector(`[data-smxf="${i}"]`);if(el){el.value=S.xf[i]||'';xfPaint(el)}});
   [0,1].forEach(i=>{const el=$('smBox').querySelector(`[data-smwx="${i}"]`);if(el)el.value=S.wx[i]||''});
 }
 /* ===== 词条配置矩阵（仿 大鹅家 yysls-hello.cc 的「词条配置矩阵」）=====
@@ -4515,14 +4554,14 @@ function impSum(res){const c={same:0,changed:0,new:0,maybeCy:0};res.pieces.forEa
    分数 = 心法对上几张 + 攻击套对上 1 + 弓对上 1；分数并列时按攻击四件的胚（多数决）排先后，并列的全列出来，仍由你选 */
 function impVarRank(res){const s=sc(),T=tierOfLv(LVK()),xf=(res.xf||[]).filter(Boolean),sa=SETKEY[res.sets&&res.sets.a]||'',sb=BOWKEY[res.sets&&res.sets.b]||'';
   const pei={};res.pieces.forEach(p=>{if(ATKSLOT.has(p.slot))pei[p.slot]=(p.affixes[0]||{}).t});
-  const out=[];s.vars.forEach((v,vi)=>{if(tierOfVar(v)!==T||vHid(s,v)||v.cwOwn)return;
+  const out=[];s.vars.forEach((v,vi)=>{if(tierOfVar(v)!==T||vHid(s,v)||(v.cwOwn&&!Object.values(P().lo||{}).some(L=>L&&L.cw&&L.vn===v.n)))return;   // v311：自己建的存档也能选
     const xs=(v.xf||[]).filter(n=>xf.includes(n)).length,st=SETKEY[v.set]&&SETKEY[v.set]===sa?1:0,bw=BOWKEY[v.bow]&&BOWKEY[v.bow]===sb?1:0;
     let pm=0;try{const lay=idealOf(vi);Object.keys(pei).forEach(k=>{if(lay[k]&&cT(lay[k][0])===cT(pei[k]))pm++})}catch(e){LOGE(e)}
     out.push({vi,n:v.n,lbl:VLBL(v),score:xs+st+bw,xs,st,bw,pm})});
   out.sort((a,b)=>b.score-a.score||b.pm-a.pm||a.vi-b.vi);
   const top=out.length?out[0].score:0;out.forEach(o=>o.top=o.score===top);return out}
 /* 方案 3a 用在导入预览：按这次导入的 8 件、心法、套装、弓、武学，借一个临时存档推武库（看完就删，不存） */
-function impWkGuess(res,vn){const p=P(),sch=p.school||'lsw',key=sch+'|__imp',oa=p.active;p.lo=p.lo||{};
+function impWkGuess(res,vn){const p=P(),sch=sc().id||p.school||'lsw',key=sch+'|__imp',oa=p.active;p.lo=p.lo||{};
   p.lo[key]={sch,vn,v:0,np:'pvp',sets:{a:SETKEY[res.sets.a]||'none',d:SETKEY[res.sets.d]||'none',b:BOWKEY[res.sets.b]||'none'},
     xf:(res.xf||[]).slice(0,4),wx:(res.wx||[]).filter(Boolean).length===2?res.wx.slice():(WXSCH[sch]||['','']).slice(),w13:[false,false],equip:{}};
   p.active=key;const eq={__k:'imp'+Math.random()};res.pieces.filter(x=>x.on).forEach(x=>{eq[x.slot]={...x,id:'_imp_'+x.slot}});
@@ -4538,28 +4577,29 @@ function impConfBox(st){const res=st.res,vr=impVarRank(res);if(!vr.length){st.vn
   const tv=sc().vars.find(v=>v.n===vn)||{n:vn};
   const lvSel=`<select id="impSolo">${LEVELS.map(L=>`<option value="${L.lv}"${L.lv===(st.solo||curLv())?' selected':''}>${esc(L.n)}</option>`).join('')}</select>`;
   return `<div class="impConf">
-    <div><span class="rk">流派</span><b>${esc(sc().n)}</b> ${tagH('auto')} <span class="hint">按武学 ${esc((res.wx||[]).filter(Boolean).join(' + ')||res.detect.types.join(' + '))} 认出</span></div>
+    <div><span class="rk">流派</span><select id="impSch">${SCHOOLS.map(s=>`<option value="${s.id}"${s.id===sc().id?' selected':''}>${esc(s.n.replace(/（(测试|推算)）/,''))}</option>`).join('')}</select> ${tagH(st.schBy?'user':'dft')} <span class="hint">${impSchNote(st)}</span></div>
     ${first?`<div><span class="rk">单人等级</span>${lvSel} ${tagH(st.solo?'user':'dft')} <span class="hint">官方导出里没有，先按当前赛季；以后在「数据」页能改</span></div>`:''}
     <div><span class="rk">小流派</span><b>用这套来调词条吗？</b> ${tagH(st.vn?'user':'auto')}<br>
       ${ties.map(x=>`<label style="margin-right:12px;white-space:nowrap"><input type="radio" name="impVn" data-imp-vn="1" value="${esc(x.n)}"${x.n===vn?' checked':''}> <b>${esc(x.lbl)}</b> <span class="hint">（${why(x)}）</span></label>`).join('')}
       ${ties.length>1?'<div class="hint">这几套对上的一样多，按攻击四件的胚排了先后，选你要的那套</div>':''}
       <label class="hint">都不是？<select id="impVnAll"><option value="">选别的小流派…</option>${vr.filter(x=>!x.top).map(x=>`<option value="${esc(x.n)}"${x.n===vn?' selected':''}>${esc(x.lbl)}（${why(x)}）</option>`).join('')}</select></label></div>
     <div><span class="rk">武库</span><b>${wk.mode==='gen'?'通用':'属攻'}</b> ${tagH('auto')} <span class="hint">不带武库：${wk.k==='selfMax'?'最大':'最小'}${sy} ${fmt(wk.v,1)} ${wk.mode==='gen'?'≥':'<'} 武学天赋上限 ${fmt(wk.cap,2)}（${wk.d>=0?'多':'差'} ${fmt(Math.abs(wk.d),1)}）；以后在「数据」页能改</span></div>
-    <div><span class="rk">穿到</span>存档「${esc(VLBL(tv))}」<span class="hint">${(P().lo||{})[vn]?'（已有，换成导入的这几件）':'（还没有，加入时新建）'}</span></div></div>`}
+    <div><span class="rk">穿到</span>存档「${impLoKey(st,vn)!==vn?esc(sc().n)+' · ':''}${esc(VLBL(tv))}」<span class="hint">${(P().lo||{})[impLoKey(st,vn)]?'（已有，换成导入的这几件）':'（还没有，加入时新建）'}</span></div></div>`}
+/* v311（12-02 你定：导入时流派自己选，不按武学 / 心法认）
+   impRoleNew：这次是不是新角色（第一次导入）—— 只有新角色才按选的流派设角色流派；
+   impLoKey：要穿到的存档键 —— 已有角色选了别的流派 → 「流派|小流派」（和 v305 存档自带流派同一套存法），角色流派不动 */
+function impRoleNew(pl){const p=D.profiles[(pl||{}).pid]||{};return !!(pl&&(pl.newRole||p.ghost||!pl.old))}
+function impLoKey(st,vn){const pl=st&&st.plan;return pl&&!impRoleNew(pl)&&pl.sch&&pl.sch!==pl.old?pl.sch+'|'+vn:vn}
+function impSchNote(st){const pl=st.plan||{},nm=id=>esc(((SCH[id]||{}).n||id).replace(/（(测试|推算)）/,''));
+  if(impRoleNew(pl))return '你自己选；默认按两把武器猜的，加入时角色就设成这个流派';
+  if(pl.sch&&pl.old&&pl.sch!==pl.old)return `角色【${esc((D.profiles[pl.pid]||{}).name||'')}】本身是 ${nm(pl.old)}，不改；这套存进 ${nm(pl.sch)} 的存档`;
+  return '你自己选；默认是你现在打开的那套存档的流派'}
 function impRender(){withPlan(impState&&impState.plan,impRender0)}
 function impRender0(){
   const box=$('impBox');if(!box)return;
   if(!impState){box.innerHTML='';return}
   const href='javascript:'+encodeURIComponent('('+impBookmarklet.toString()+')()');
   const st=impState,sl=k=>k==='dao'||k==='qiang'?slotName(k):SLOTN[k];
-  /* 流派对不上：官方面板里的武学和当前角色的流派不是一个 → 词条（本系攻击、武学增伤）会全部对错，必须先提醒 */
-  let ban='';
-  {const dt=st.res&&st.res.detect,cur=P().school||'lsw';
-   if(dt&&dt.cands.length&&!dt.cands.includes(cur))
-     ban=`<div class="impBan"><b>流派对不上</b>：官方面板里的武学是「${esc(dt.types.join(' + '))}」，对应 ${dt.cands.map(id=>esc(SCH[id].n.replace(/（(测试|推算)）/,''))).join(' / ')}；`
-       +`但当前角色【${esc(P().name||'')}】是 ${esc((SCH[cur]||{}).n||cur)}。不改的话，本系攻击和武学增伤会全部对错。`
-       +dt.cands.map(id=>` <button class="p" data-imp-sch="${id}">把角色改成 ${esc(SCH[id].n.replace(/（(测试|推算)）/,''))}</button>`).join('')
-       +`<span class="hint"> 改了之后这个角色下所有存档的小流派要重选，别的角色不受影响。</span></div>`}
   const rows=(st.res?st.res.pieces:[]).map((p,i)=>`<div class="impP${p.on?'':' off'}">
       <div class="impH"><label><input type="checkbox" data-imp-on="${i}"${p.on?' checked':''}> 导入</label>
         <select data-imp-slot="${i}">${SLOTS.map(k=>`<option value="${k}"${k===p.slot?' selected':''}>${esc(sl(k))}</option>`).join('')}</select>
@@ -4583,7 +4623,7 @@ function impRender0(){
     <textarea id="impText" rows="3" placeholder="在这里 Ctrl+V 贴上">${esc(st.text||'')}</textarea>
     <div class="bar"><button id="impGo">读取</button><button id="impClose">关闭</button><span class="msg" id="impMsg">${st.msg||''}</span></div>
     ${st.auto?`<p class="hint" style="color:var(--good)">${st.auto}</p>`:''}
-    ${st.res?`${ban}<p class="hint">官方角色 <b>${esc(st.res.role||'?')}</b>（${st.res.level||'?'} 级 · ${esc(st.res.detect&&st.res.detect.types.length?st.res.detect.types.join(' + '):'')}）绑到 <select id="impBind">${Object.keys(D.profiles).map(k=>`<option value="${k}"${k===D.pid?' selected':''}>${D.profiles[k].ghost?'（新建：'+esc(st.res.role||'我的角色')+'）':esc(D.profiles[k].name||k)}</option>`).join('')}${impNewOpt(st)}</select> · ${impSum(st.res)}</p><p class="hint">导入到：<b>${esc(P().ghost?(st.res.role||'我的角色')+'（新建）':(P().name||'当前角色'))}</b>（${esc(sc().n)}）${st.res.role?' · 官方面板角色：'+esc(st.res.role):''} · 共 ${st.res.pieces.length} 件。
+    ${st.res?`<p class="hint">官方角色 <b>${esc(st.res.role||'?')}</b>（${st.res.level||'?'} 级 · ${esc(st.res.detect&&st.res.detect.types.length?st.res.detect.types.join(' + '):'')}）绑到 <select id="impBind">${Object.keys(D.profiles).map(k=>`<option value="${k}"${k===D.pid?' selected':''}>${D.profiles[k].ghost?'（新建：'+esc(st.res.role||'我的角色')+'）':esc(D.profiles[k].name||k)}</option>`).join('')}${impNewOpt(st)}</select> · ${impSum(st.res)}</p><p class="hint">导入到：<b>${esc(P().ghost?(st.res.role||'我的角色')+'（新建）':(P().name||'当前角色'))}</b>（${esc(sc().n)}）${st.res.role?' · 官方面板角色：'+esc(st.res.role):''} · 共 ${st.res.pieces.length} 件。
       部位、阶位是按数据推算的，<b>请逐件核对</b>。<b>转律位官方数据里没有</b>，默认记「未知」：等它真的影响某件的建议时，卡片上才会问你；知道的话也可以直接在每件右边的下拉选；承音与否也没法从数据里直接看出来，同样请核对阶位。</p>
       ${impConfBox(st)}
       ${rows}
@@ -4597,7 +4637,7 @@ function impRender0(){
 async function impApply(){
   const st=impState,res=st&&st.res;if(!res)return;
   const pick=res.pieces.filter(p=>p.on);if(!pick.length){$('impMsg').textContent='一件都没勾。';return}
-  const first=impFirst(st),vn=st.vnPick;
+  const first=impFirst(st),vn=st.vnPick,lk=vn?impLoKey(st,vn):'';   // v311：impCommit 之前先算好穿到哪个存档（plan.old 还是角色原来的流派）
   /* v242 #15 ④：这次要新加的件（认不出、也不是更新原件的）加上库里现有的超过 50 件 → 先停，什么都不改 */
   if(!first){const sig0=o=>o.slot+'|'+o.affixes.map(a=>a.t+':'+(+a.v).toFixed(1)).join(',');
     const nNew=pick.filter(p=>{const M=p.match||{};
@@ -4610,9 +4650,10 @@ async function impApply(){
   const wear=first||($('impWear')&&$('impWear').checked);
   /* v238（审查 #14）：穿到认出的小流派的存档（不再是当前存档 / 肉坦）；没有就新建 */
   /* v245（11-16 你定）：不另建存档，除非是新角色（角色名不一样 = 第一次导入）。认出的小流派已经有存档 → 穿到那套；没有 → 穿到当前存档 */
-  if(wear&&vn&&sc0().vars.some(v=>v.n===vn)){const pp=P();pp.lo=pp.lo||{};
-    if(pp.lo[vn]){if(pp.loHid)delete pp.loHid[vn];pp.active=vn}
-    else if(first){if(pp.loHid)delete pp.loHid[vn];pp.lo[vn]=newLo(vn);pp.active=vn}}
+  /* v311：选的流派和角色本身不同 → 穿到「流派|小流派」那个存档，没有就新建（角色流派不变）；同流派照 v245 */
+  if(wear&&vn){const pp=P();pp.lo=pp.lo||{};const oth=lk!==vn,ss=oth?SCH[st.plan.sch]:sc0();
+    if(pp.lo[lk]){if(pp.loHid)delete pp.loHid[lk];pp.active=lk}
+    else if((first||oth)&&ss&&ss.vars.some(v=>v.n===vn)){if(pp.loHid)delete pp.loHid[lk];pp.lo[lk]=newLo(lk);pp.active=lk}}
   if(first){const c=calcCfg();c.wk.by='auto';delete c.wk.mode;if(st.solo){P().solo=st.solo;P().soloBy='user'}}
   const sig=o=>o.slot+'|'+o.affixes.map(a=>a.t+':'+(+a.v).toFixed(1)).join(',');
   let added=0,dup=0,upd=0;const stamp=Date.now();
@@ -4683,7 +4724,8 @@ function impPlan(res,force,sch){
   let id=force&&D.profiles[force]?force:found;
   const fresh=!id;if(!id||!D.profiles[id])id=D.pid;
   const p=D.profiles[id]||{},old=p.school||'';
-  const ns=sch&&SCH[sch]?sch:(cands.length&&!cands.includes(old)?cands[0]:old);
+  /* v311（12-02 你定）：流派你在预览里自己选；默认 = 这个角色现在打开的那套存档的流派（没有就按角色本身 / 两把武器猜） */
+  const al=(p.lo||{})[p.active],ns=sch&&SCH[sch]?sch:((al&&al.sch&&SCH[al.sch]?al.sch:'')||old||cands[0]||'');
   return {pid:id,fresh,name,sch:ns,old,cands}}
 function withPlan(pl,fn){
   /* v249：要新建的角色还不存在 → 预览期间临时放一个占位（不存、用完就拿掉） */
@@ -4691,27 +4733,24 @@ function withPlan(pl,fn){
     try{return withPlan(pl,fn)}finally{const q=D.profiles[pl.pid];if(q&&q.tmpNew)delete D.profiles[pl.pid]}}
   if(!pl||!D.profiles[pl.pid])return fn();
   const op=D.pid,p=D.profiles[pl.pid],had='school' in p,os=p.school;
-  D.pid=pl.pid;if(pl.sch)p.school=pl.sch;
-  try{return fn()}finally{if(had)p.school=os;else delete p.school;D.pid=op}}
+  const ov=SCHOV;D.pid=pl.pid;if(pl.sch){if(!pl.old)p.school=pl.sch;SCHOV=pl.sch}   // v311：预览按你选的流派看（SCHOV）；已有角色的流派不动
+  try{return fn()}finally{SCHOV=ov;if(had)p.school=os;else delete p.school;D.pid=op}}
 function impCommit(pl){if(pl&&pl.newRole&&!D.profiles[pl.pid])D.profiles[pl.pid]={name:pl.name||'新角色',lo:{},active:null};   // v249：官方角色名不同 → 这时才真的建新角色
   if(!pl||!D.profiles[pl.pid])return;
   const prev=D.pid,ks=Object.keys(D.profiles);
   if(pl.name){ks.forEach(k=>{if(D.profiles[k].offName===pl.name&&k!==pl.pid)delete D.profiles[k].offName});D.profiles[pl.pid].offName=pl.name}
+  const rn=impRoleNew(pl);   // v311：只有新角色才按选的流派设角色流派；已有角色选别的流派时存进那个流派的存档
   {const q=D.profiles[pl.pid];if(q.ghost){delete q.ghost;q.name=pl.name||'我的角色'}}   // 第一次导入：用官方角色名建角色
-  D.pid=pl.pid;const p=P(),chg=!!pl.sch&&(p.school||'')!==pl.sch;if(chg){p.school=pl.sch;if(!pl.old)p.active=null}
+  D.pid=pl.pid;const p=P(),chg=rn&&!!pl.sch&&(p.school||'')!==pl.sch;if(chg){p.school=pl.sch;if(!pl.old)p.active=null}
   if(D.pid!==prev||chg){D.opt.refSch=null;D.opt.refVar=null;D.opt.qc2='';D.opt.qcLo=null}}
 function impPlanMsg(pl){if(!pl)return '';const p=D.profiles[pl.pid]||{},nm=id=>esc(((SCH[id]||{}).n||id).replace(/（(测试|推算)）/,''));
+  /* v312：流派只在下面的「流派」下拉里选（v311），这里不再放「改成 X」按钮；已有角色选了别的流派 → 存进那个流派的存档，角色流派不动（和 impSchNote 同一个说法） */
   if(pl.newRole)return `<b>预览，还没改任何东西。</b>官方角色「${esc(pl.name||'?')}」库里还没有，点「加入装备库」会<b>新建角色「${esc(pl.name||'新角色')}」</b>`
-    +(pl.sch?`，流派 <b>${nm(pl.sch)}</b>`:'')+'（别的角色不受影响）'
-    +(pl.cands.length>1?pl.cands.filter(c=>c!==pl.sch).map(c=>` <button class="mini" data-imp-sch="${c}">改成 ${nm(c)}</button>`).join(''):'')
-    +'。要绑到已有角色，用下面的下拉改。';
-  if(p.ghost)return `<b>预览，还没改任何东西。</b>${pl.newRole?'官方角色「'+esc(pl.name||'?')+'」库里还没有，':''}点「加入装备库」会建角色「${esc(pl.name||'我的角色')}」`+(pl.sch?`，流派 <b>${nm(pl.sch)}</b>`:'')
-    +(pl.cands.length>1?pl.cands.filter(c=>c!==pl.sch).map(c=>` <button class="mini" data-imp-sch="${c}">改成 ${nm(c)}</button>`).join(''):'');
+    +(pl.sch?`，流派 <b>${nm(pl.sch)}</b>`:'')+'（别的角色不受影响）。要绑到已有角色，用下面的下拉改。';
+  if(p.ghost)return `<b>预览，还没改任何东西。</b>${pl.newRole?'官方角色「'+esc(pl.name||'?')+'」库里还没有，':''}点「加入装备库」会建角色「${esc(pl.name||'我的角色')}」`+(pl.sch?`，流派 <b>${nm(pl.sch)}</b>`:'');
   return `<b>预览，还没改任何东西。</b>官方角色「${esc(pl.name||'?')}」${pl.fresh?'第一次导入，加入时绑到':'已绑定'}「${esc(p.name||'')}」`
-    +(pl.sch&&!pl.old?` · 认出流派 <b>${nm(pl.sch)}</b>，加入时设好`
-      +(pl.cands.length>1?pl.cands.filter(c=>c!==pl.sch).map(c=>` <button class="mini" data-imp-sch="${c}">改成 ${nm(c)}</button>`).join(''):'')
-    :pl.sch!==pl.old?` · 加入时会把这个角色的流派从 ${nm(pl.old)} 改成 <b>${nm(pl.sch)}</b>（这个角色下所有存档的小流派要重选，别的角色不受影响）`
-      +(pl.cands.length>1?pl.cands.filter(c=>c!==pl.sch).map(c=>` <button class="mini" data-imp-sch="${c}">改成 ${nm(c)}</button>`).join(''):'')
+    +(pl.sch&&!pl.old?` · 流派 <b>${nm(pl.sch)}</b>，加入时设好`
+    :pl.sch!==pl.old?` · 这套存进 <b>${nm(pl.sch)}</b> 的存档，角色流派（${nm(pl.old)}）不变`
       :` · ${nm(pl.sch||'lsw')}`)
     +`（要绑别的角色，用下面的下拉改）`}
 function impReparse(){const st=impState;if(!st)return;
@@ -4750,11 +4789,8 @@ function impDiff(old,p){const out=[];
   if(old.st!==p.st)out.push('阶 '+(ST[old.st]||old.st)+' → '+(ST[p.st]||p.st));
   return out}
 document.addEventListener('click',e=>{
-  const t=e.target;if(!t||(!t.id&&!(t.closest&&t.closest('[data-go],[data-imp-sch]'))))return;   // 有 id 的按钮，或带 data-go 的快捷入口
+  const t=e.target;if(!t||(!t.id&&!(t.closest&&t.closest('[data-go]'))))return;   // 有 id 的按钮，或带 data-go 的快捷入口
   if(t.id==='impOpen'){impState=impState||{};impRender();$('impBox').scrollIntoView({behavior:'smooth',block:'nearest'});return}
-  const sb=t.closest&&t.closest('[data-imp-sch]');
-  if(sb){if(impState&&impState.res){impState.plan=impPlan(impState.res,impState.plan&&impState.plan.pid,sb.dataset.impSch);impReparse()}
-    impRender();return}
   /* 配装页的快捷入口：跳到装备库再打开（scrollIntoView 会自动切分页） */
   const go=t.closest&&t.closest('[data-go]');
   if(go&&go.dataset.go==='imp'){impState=impState||{};showPage('lib');impRender();$('impBox').scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -4776,7 +4812,8 @@ document.addEventListener('change',e=>{
   if(t.dataset.impSt!=null){res.pieces[+t.dataset.impSt].st=t.value;return}
   if(t.dataset.impZl!=null){const pc=res.pieces[+t.dataset.impZl];if(t.value==='u'){pc.zl=0;delete pc.zlk}else{pc.zl=+t.value;pc.zlk=1}return}
   if(t.id==='impWear')impState.wear=t.checked;
-  if(t.id==='impBind'){impState.plan=impPlan(res,t.value);impReparse();impRender();return}
+  if(t.id==='impBind'){impState.plan=impPlan(res,t.value);impState.schBy=0;impReparse();impRender();return}
+  if(t.id==='impSch'){impState.plan=impPlan(res,impState.plan&&impState.plan.pid,t.value);impState.schBy=1;impState.vn=null;impReparse();impRender();return}   // v311：流派你自己选
   if(t.dataset.impWhy!=null){res.pieces[+t.dataset.impWhy].why=t.value.replace(/^是，/,'').replace(/^不是，/,'');impRender();return}
   if(t.dataset.impVn!=null||t.id==='impVnAll'){impState.vn=t.value;impRender();return}
   if(t.id==='impSolo'){impState.solo=+t.value;impRender();return}});
@@ -5198,7 +5235,7 @@ function migrateVn(){migrateRename();Object.values(D.profiles||{}).forEach(p=>{
     L.vn=n;
     if(!out[n]||cnt(L)>cnt(out[n])||(cnt(L)===cnt(out[n])&&k===oldAct))out[n]=L});
   p.lo=out;
-  if(oldAct&&lo[oldAct]&&lo[oldAct].vn)p.active=lo[oldAct].vn;
+  if(oldAct&&lo[oldAct]&&lo[oldAct].vn&&!lo[oldAct].sch)p.active=lo[oldAct].vn;   // v311：别的流派的存档 key 带前缀、原样留着，打开着的不弹回第一个
   if(!p.lo[p.active])p.active=Object.keys(out)[0]||(vs[0]&&vs[0].n)})}
 /* v234（审查 #7，只管 Claude 版）：以前角色和存档是一整份文档 lib/main，后写的整份盖掉先写的，也不监听。
    现在：每个角色一份 roles/<角色id>（{P: 角色 JSON}），共用设置一份 lib/main（{S: 自定义毕业词条单、转律池、矩阵里藏起来的行}）；
@@ -5481,7 +5518,7 @@ async function runOCR(blob,msg){
      防具看名字里是哪一门武学（主武器那门 → skill，副武器那门 → skill2；认不出先算主武器并提示）。
      本地识别（公开版）只读得到数值和「抗性」两个字，照旧。 */
   let dyNote='';
-  if(r.dy&&+r.dy.v){const nm=String(r.dy.txt||''),s0=sc(),sid=Object.keys(SCH).find(k=>SCH[k]===s0),arts=WXSCH[sid]||[];
+  if(r.dy&&+r.dy.v){const nm=String(r.dy.txt||''),arts=scArts();
     let t,unk=false;   // unk：true = 认不出哪门武学；2 = 武学认出来了但名字表里没有这一条
     if(ATKSLOT.has(slot))t=(r.dy.res||/抗性|resist/i.test(nm))?'defRes':/无相|formless|void/i.test(nm)?'wxPen':'extPen';
     else{const a1=arts[0]&&nm.includes(arts[0]),a2=arts[1]&&nm.includes(arts[1]);t=a2&&!a1?'skill2':'skill';unk=!!nm&&!a1&&!a2}
@@ -5662,7 +5699,7 @@ function memoEnd(){if(memoSt)memoSt.on=false}
 function memoWrap(name,f){return function(it,...a){
   if(!memoSt||!memoSt.on||VEQ||!it||!it.slot)return f.call(this,it,...a);
   if((PLANBUSY||SIMG)&&name==='verdictOf0')return f.call(this,it,...a);   // v272：清单算到一半 / 装备库试穿时的判断不进缓存
-  const p=P(),key=it.slot+'\u0002'+name+'|'+sc().id+'|'+p.active+'|'+npNow()+'|'+curVarSafe()+'|'+JSON.stringify(a)+'|'+itSig(it);
+  const p=P(),S0=sc(),key=it.slot+'\u0002'+name+'|'+S0.id+(S0.ovOf?':'+S0.w1+'+'+S0.w2:'')+'|'+p.active+'|'+npNow()+'|'+curVarSafe()+'|'+JSON.stringify(a)+'|'+itSig(it);
   if(MEMO.has(key))return MEMO.get(key);
   const ov=VPLAN;VPLAN=false;let v,ok=false;
   try{v=f.call(this,it,...a);ok=true}finally{const used=VPLAN;VPLAN=ov||used;if(ok&&!used)MEMO.set(key,v)}   // v272：查过清单的结果不缓存
@@ -5977,9 +6014,10 @@ $('dedupe').onclick=()=>{ddState={groups:ddGroups()};drawDd();if(ddState)$('ddBo
 connect();
 </script>
 
+</body></html>
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v304。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v312。
 </footer>
 </html>
