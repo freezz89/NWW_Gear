@@ -602,7 +602,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 /* ===== 寒雨藏锋阁 · 代码分段（v234，审查 #21）=====
    数据（MAX/SOLO/WXR/XFT/SETLV/BOWLV/SCHOOLS…）→ 状态与存取 → 计算（我算的面板、毕业率）→ 判定（验货、转律、配额）→ 画面（render 各块）→ 导入 / 备份 / 事件
    每段开头有 「===== 段名 =====」 注释，搜它就能跳过去。 */
-const APPV='v317';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
+const APPV='v318';                                   // 页面版本号：顶栏显示；备份进项目的源码文件名也带它
 const LOGE=(e,where)=>{try{console.warn('[寒雨藏锋阁 '+APPV+']',where||'',e&&e.message||e)}catch(x){LOGE(x)}};   // v234 #21：出错至少记一行
 const $=id=>document.getElementById(id);
 document.addEventListener('DOMContentLoaded',()=>{const e=$('appVer');if(e)e.textContent=APPV});{const e=document.getElementById('appVer');if(e)e.textContent=APPV}
@@ -1036,9 +1036,10 @@ const SCH=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
 })();
 /* v310（12-01 你定 A）：100 阶精准线按流派分。依据：小红书国服 115 阶面板 / 配比表（陈愉 11-07、11-12，寒姨很暖 10-22、10-26），待验证；总档第十章 1。
    输出流派 99.5（资料写 100 / 99+ / 99.8，多一条就溢出，所以 99.5 起算到线）；双切看最终会心，精准 94+；会意流（鸣金虹、鸣金影）和纯奶 83（82+）；坦克套你定 98。
-   只改 100 阶这一档（105 / 110 / 115 的国服表照旧）。 */
+   只改 100 阶这一档（105 / 110 / 115 的国服表照旧）。
+   v318（12-03 你定）：裂石威精准线 98（蓄力必不擦伤，会心 56 / 会意 15.4 不变）。 */
 (function(){const S=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
- const A={lsw:99.5,lsj:99.5,mjh:83,mjy:83,pzf:99.5,pzc:99.5,pzy:99.5,pzz:99.5,qsy:99.5,qsyi:99.5};
+ const A={lsw:98,lsj:99.5,mjh:83,mjy:83,pzf:99.5,pzc:99.5,pzy:99.5,pzz:99.5,qsy:99.5,qsyi:99.5};
  Object.entries(A).forEach(([id,a])=>{if(S[id])S[id].tgt={...(S[id].tgt||{}),acc:a}});
  const V=(id,n,a)=>{const v=S[id]&&S[id].vars.find(x=>x.n===n);if(v)v.tgt={...(v.tgt||{}),acc:a}};
  /* 坦克套 98：裂石威名字带「坦」或自带武学的小流派（肉坦系列、自带双刀陌刀那套），以及带「体当御替补」的那套 */
@@ -3440,7 +3441,8 @@ function zjLine(k,y,W){const z=W[ZJK[k]];
     +`（不吃 ${RCAP[k]}% 上限、也不被判定抗性除）`
     +` · <b>最终${nm}率 ${fmt(y,1)} + ${fmt(z,1)} = ${fmt(y+z,1)}%</b></span>`}
 /* v317（12-03 你要）：毕业率的「最终会心会意率」后面写嗟夫刀法蓄力那份（+9%，每 6000 气血 +1%，最多 +24%）；没带嗟夫刀法不写 */
-function jfAdd(W){if(!loWx().wx.includes('嗟夫刀法'))return '';const hp=+(W&&W.hp)||0,a=hp>0?9+Math.min(15,Math.floor(hp/6000)):24;
+function jfAdd(W){if(sc().id!=='lsw'||!loWx().wx.includes('嗟夫刀法'))return '';   // v318：只有裂石威写这句（12-03 你定），坦克小流派等别的流派不写
+ const hp=+(W&&W.hp)||0,a=hp>0?9+Math.min(15,Math.floor(hp/6000)):24;
   return ` <span class="hint">武学蓄力天赋补充${a}%</span>`}
 /* 我算的面板 → {k: 数值} */
 const panelW=R=>Object.fromEntries(R.map(r=>[r.k,r.val]));
@@ -6084,6 +6086,6 @@ connect();
 <footer style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;color:var(--muted);line-height:1.7">
   非官方玩家自制工具，与《燕云十六声》官方无关；游戏名称、图标及相关商标归其权利人所有。<br>
   数据只存在你自己的浏览器里，不会上传到任何地方；换设备或清缓存前请先点页面顶部的「导出备份」（超过 7 天没备份会提醒）。<br>
-  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v317。
+  公式和数值来自玩家实测和社区资料，可能随版本变化，仅供参考。版本 v318。
 </footer>
 </html>
