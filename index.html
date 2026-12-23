@@ -412,7 +412,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 <table>
 <tr><td>导出 / 导入备份</td><td>整个装备库存成文件 / 读回来。导入先预览，只新增或覆盖，不删现有装备。</td></tr>
 <tr><td>承音→N</td><td>只把阶位记成下一阶，<b>不改数值</b>。承音后转律锁死，所以先转律再承音。</td></tr>
-<tr><td>满配神力按◯◯算</td><td>首领增伤和玩家增效占同一个槽，点按钮切换。</td></tr>
+<tr><td>满配神力按◯◯算</td><td>首领增伤和玩家增效占同一个槽；默认按首领增伤，要按玩家增效在存档卡「自定义词条配比」里切。</td></tr>
 <tr><td>清理重复</td><td>合并阶位和词条完全一样的件。</td></tr>
 <tr><td>重载装备库</td><td>屏幕和库里对不上时，从库里重读一遍。</td></tr>
 </table>
@@ -448,7 +448,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
 <li><b>律是后面 4 条</b>，一件只能转律<b>一格</b>，选定就固定；转律<b>必须在承音之前做完</b>，承音后就锁死了。</li>
 <li><b>神力</b>（武学增伤、全武学、首领/玩家增伤、全奇术）转律转不出来，只能一开出来就带，而且只有特定部位能出（刀/枪＝各自武学增伤，环/佩＝全武学，胫/腕＝首领或玩家，冠/胸＝奇术）。</li>
 <li>词条旁红色<b>「废」</b>＝这套用不上；<b>「多」</b>＝这套要的，但全套已经超量。鼠标停在上面看原因。</li>
-<li>首领增伤和玩家增伤占同一个槽，打哪个由「满配神力按◯◯算」那个按钮决定，带错了不算这件不好。</li>
+<li>首领增伤和玩家增伤占同一个槽，默认按首领增伤；要按玩家增效，在存档卡「自定义词条配比」的「神力按」里切（12-06 你定）。带错了不算这件不好。</li>
 </ul>
 <h4>右边几个面板</h4>
 <ul>
@@ -553,7 +553,7 @@ details.plansub{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px
       <div id="rates"></div>
       <div id="distBox" style="margin-top:8px">
         <div style="overflow-x:auto"><table id="dist"></table></div>
-        <p class="hint" style="margin:7px 0 0">满配神力按 <b id="npTxt"></b> 算 <button class="mini" id="npBtn">改成玩家增效</button><select id="np" style="display:none"><option value="pvp">玩家增效</option><option value="boss">首领增伤</option></select></p>
+        <p class="hint" style="margin:7px 0 0">满配神力按 <b id="npTxt"></b> 算 <span class="hint">（要改：存档卡「自定义词条配比」→ 神力按）</span><button class="mini" id="npBtn" style="display:none">改成玩家增效</button><select id="np" style="display:none"><option value="pvp">玩家增效</option><option value="boss">首领增伤</option></select></p>
       </div>
     </div>
     <div class="card" style="display:none">
@@ -839,7 +839,7 @@ const XFNOTE={
  '燎原踏':'外功攻击提升（随赛季）、外功伤害加成+2.5%'};
 
 /* 流派：w1/w2 武器名、u2 副武器增伤算不算、满配布局 L 或按条数的 want、毕业面板目标 */
-const CODE={X:'maxA',x:'minA',J:'jin',M:'min',S:'shi',C:'crit',A:'acc',I:'intent',T:'selfMax',W:'wxMax',w:'wxMin',D:'dmgW',E:'dmgW2',Q:'all',B:'boss',P:'pvp',K:'qishuAll',H:'hp',t:'ti',F:'def',Y:'yu',m:'selfMin',O:'outer'};   // m = 最小本系攻击，O = 别系属攻（国际服小属攻流 / 混合流要用）
+const CODE={_:'none',X:'maxA',x:'minA',J:'jin',M:'min',S:'shi',C:'crit',A:'acc',I:'intent',T:'selfMax',W:'wxMax',w:'wxMin',D:'dmgW',E:'dmgW2',Q:'all',B:'boss',P:'pvp',K:'qishuAll',H:'hp',t:'ti',F:'def',Y:'yu',m:'selfMin',O:'outer'};   // m = 最小本系攻击，O = 别系属攻（国际服小属攻流 / 混合流要用）
 const SCHOOLS=[
  {id:'lsw',n:'裂石威',sys:'lieshi',w1:'陌刀',w2:'八方枪',u2:0,
   tgt:{acc:98,crit:56,intent:15.4,self:900,maxA:3800,minA:1500,pen:48,dySkill:25},
@@ -888,7 +888,7 @@ const SCHOOLS=[
  {id:'pzf',n:'破竹风',sys:'pozhu',w1:'双刀',w2:'绳镖',u2:1,tgt:{acc:98,crit:65,intent:12.5,self:850,maxA:3400,minA:1700},
   g105:{acc:98,crit:65,intent:18,self:850,maxA:4000,minA:2000},g105j:{acc:78,crit:68,intent:20,self:800,maxA:4200,minA:2000},
   vars:[{n:'标准',set:'燕归',bow:'会心弓',xf:['忘川绝响','易水歌','心弥泥鱼','极乐泣血'],
-         L:'x|xMDW x|xMAE x|xMQT x|xMQT C|xMAT C|xMAT C|xMPT C|xMPT'}]},
+         L:'x|xMDW x|xMAE x|xMQT x|xMQT C|xMAT C|xMAT C|xMPT C|xMPT'}]},   
  {id:'pzc',n:'破竹尘',sys:'pozhu',w1:'伞',w2:'绳镖',u2:0,tgt:{acc:98,crit:70,intent:12,self:850,maxA:3300,minA:1700},
   g105:{acc:98,crit:75,intent:null,self:850,maxA:4000,minA:2000},g105j:{acc:98,crit:78,intent:null,self:800,maxA:4200,minA:2000},
   vars:[{n:'标准',set:'连星',bow:'精准弓',xf:['千营一呼','易水歌','绳舟行木','所恨年年'],
@@ -933,11 +933,12 @@ const SCHOOLS=[
   vars:[{n:'标准',set:'裁云',bow:'会心弓',xf:['相和歌','风知意','弦墨篇','寸草心'],
          note:'套装裁云或鸣珂。定音：武器外功穿透，防具特殊技增伤（文动霓裳）。会意 9% 左右即可',
          L:'x|xMDW x|xMAW x|xMAQ x|xMAQ C|xMKT C|xMKT C|xMCP C|xMPT'}]},
- {id:'qsl',n:'牵丝霖',sys:'qiansi',w1:'伞',w2:'扇',u2:0,tgt:{crit:75,self:850,maxA:3400,minA:1700},
+ {id:'qsl',n:'牵丝霖',sys:'qiansi',w1:'伞',w2:'扇',u2:1,tgt:{crit:75,self:850,maxA:3400,minA:1700},
   g105:{crit:75,self:850,maxA:4000,minA:2000},g105j:{crit:78,self:800,maxA:4200,minA:2000},
-  vars:[{n:'奶妈·浣花',set:'浣花',bow:'精准弓',xf:['君臣药','易水歌','千丝蛊','杏花不见'],
-         note:'原来的「输出」「奶妈」条数完全相同，合并成这一个。输出那套心法是 君臣药/怒斩马/易水歌/征人归',
-         L:'x|xMWw x|xMAW x|xMAT x|xMAT C|xMKT C|xMKT C|xMPT C|xMPT'}]}];
+  /* 12-12 你定：「奶妈·浣花」（小外 + 属攻）换成攻略的纯奶（扇增1 玩家2 全武2 + 12大外 3敏 6会心 10劲 4小外，浣花 + 梨雪）；旧存档名自动改成「纯奶」（VNREN） */
+  vars:[{n:'纯奶',set:'浣花',setD:'梨雪',bow:'精准弓',xf:['君臣药','易水歌','杏花不见','千丝蛊'],
+         note:'第四心法 千丝蛊 或 征人归（征人归上限高但要六重）。定音：左四外功穿透，右四明川药典治疗技增疗（奶扇·特殊技优先，不选奶扇·武学技）。神力：扇增 > 全武 > 伞增；玩家增效 > 全武',
+         L:'X|XJCM X|XJEC X|XJQC X|XJQC C|XJxM C|XJxM J|XJPx J|XJPx'}]}];
 const SCH=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
 /* ===== 2026-11-05 补全：100 机甲线 / 105 / 110 / 115（国际服现为 100 阶，其余档位是国服数据，先备着）=====
    ① 100 机甲线：燕云十六攻略组 100 级表（至 2025-12-31）的「机甲属性要求」列。
@@ -1029,10 +1030,12 @@ const SCH=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
  ['lsj','大外·敏8·windbuild','浣花','精准弓',["霜天白夜", "孤忠不辞", "穿喉诀", "易水歌"],'X|XJMD X|XJCM X|XJMQ X|XJMQ C|XJMS C|XJMA A|XMJP J|XJMP'],
  ['pzf','大外·windbuild','飞隼','精准弓',["忘川绝响", "易水歌", "心弥泥鱼", "断石之构"],'X|XMJD X|XMJE X|XMJQ X|XMJQ C|XMJA C|XMJA J|XMJP C|XMJP'],
  ['pzy','大外·敏8·windbuild','撼天','精准弓',["扶摇直上", "擒天势", "易水歌", "断石之构"],'X|XMJD X|XJMA X|XMJQ X|XMJQ C|XMJC C|XMJA C|XMJP C|XMJP'],
- ['pzz','会心小外·会心弓','倾觞','会心弓',["一醉千秋", "飞仙醉言", "燕别云岫", "易水歌"],'x|xDMW x|xEMA x|xQMT x|xQMT C|MxAC C|MxAT C|MxPT C|MxPT']
- ].forEach(([id,n,set,bow,xf,L])=>{
+ ['pzz','会心小外·会心弓','倾觞','会心弓',["一醉千秋", "飞仙醉言", "燕别云岫", "易水歌"],'x|xDMW x|xEMA x|xQMT x|xQMT C|MxAC C|MxAT C|MxPT C|MxPT'],
+ /* 12-12 你给的 115 火拳奶图（浣花 + 精准弓；梨雪照第二份攻略）。19 级实算 精准 102.1、会心 78.8（承音满 76.3） */
+ ['qsl','火拳奶','浣花','精准弓',["君臣药", "易水歌", "怒斩马", "四时无常"],'X|XMCJ X|XMCJ X|XMCJ X|XSCJ A|XKxJ A|XKAJ J|XBCJ J|XBCJ',{setD:'梨雪',note:'奇术输出奶（能奶能打）。第四心法 四时无常 / 征人归 / 极乐泣血（四时不足 4 层用征人归）；怒斩马要六重。防具定音：外穿 + 扇治疗技增。第二份攻略同配比是 2势 0小外（霖表低 0.18%，打平）'}]
+ ].forEach(([id,n,set,bow,xf,L,o])=>{
    if(S[id].vars.some(v=>v.n===n||v.L===L))return;
-   S[id].vars.push({n,set,bow,xf,L,note:'国际服 100 阶毕业配装'})});
+   S[id].vars.push({n,set,bow,xf,L,note:'国际服 100 阶毕业配装',...(o||{})})});
 })();
 /* v310（12-01 你定 A）：100 阶精准线按流派分。依据：小红书国服 115 阶面板 / 配比表（陈愉 11-07、11-12，寒姨很暖 10-22、10-26），待验证；总档第十章 1。
    输出流派 99.5（资料写 100 / 99+ / 99.8，多一条就溢出，所以 99.5 起算到线）；双切看最终会心，精准 94+；会意流（鸣金虹、鸣金影）和纯奶 83（82+）；坦克套你定 98。
@@ -1044,7 +1047,7 @@ const SCH=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
  const V=(id,n,a)=>{const v=S[id]&&S[id].vars.find(x=>x.n===n);if(v)v.tgt={...(v.tgt||{}),acc:a}};
  /* 坦克套 98：裂石威名字带「坦」或自带武学的小流派（肉坦系列、自带双刀陌刀那套），以及带「体当御替补」的那套 */
  Object.values(S).forEach(sc=>sc.vars.forEach(v=>{if((sc.id==='lsw'&&(/坦/.test(v.n)||v.wx))||(v.ok||[]).includes('ti'))v.tgt={...(v.tgt||{}),acc:98}}));
- V('lsj','会心双小外·混合',94);V('qsl','奶妈·浣花',83);
+ V('lsj','会心双小外·混合',94);V('qsl','纯奶',83);V('qsl','火拳奶',99.5);
 })();
 const LV={g100:'100级·毕业线',g100j:'100级·机甲线',g105:'105级·毕业线',g105j:'105级·机甲线',
           g110:'110级·毕业线（只验词条）',g115:'115级·机甲线（只验词条）'};
@@ -1102,7 +1105,7 @@ function newLo(k){let s0=sc0(),n=k,sch=null;
   const m=String(k).match(/^([a-z0-9]+)\|(.+)$/);      // 「牵丝霖|115·大外」= 别的流派的存档
   if(m&&SCH[m[1]]){sch=m[1];s0=SCH[sch];n=m[2]}
   const v=s0.vars.find(x=>x.n===n)||s0.vars[0];
-  return {...(sch&&sch!==(P().school||'lsw')?{sch}:{}),vn:v?v.n:k,v:v?s0.vars.indexOf(v):0,np:'pvp',
+  return {...(sch&&sch!==(P().school||'lsw')?{sch}:{}),vn:v?v.n:k,v:v?s0.vars.indexOf(v):0,np:'boss',
     sets:{a:(v&&SETKEY[v.set])||'none',d:(v&&SETKEY[v.setD])||'none',b:(v&&BOWKEY[v.bow])||'none'},
     xf:((v&&v.xf)||['','','','']).slice(),wx:((v&&v.wx)||WXSCH[sch||P().school||'lsw']||['','']).slice(),w13:[false,false],equip:{}}}   // v306：小流派自带武学（坦克小流派）
 const loSch=k=>{const L=(P().lo||{})[k];return (L&&L.sch)||P().school||'lsw'};
@@ -1259,11 +1262,11 @@ function dyOpts(k,s0){const s=s0||sc();
     :{none:'（未定音）',skill:s.w1+'武学·护盾/蓄力/特殊技 4.2~7%',skill2:s.w2+'武学·同上'+(s.u2?'':'（不计）')}}
 function layoutOf(vi){const v=sc().vars[Math.min(vi==null?curVarSafe():vi,sc().vars.length-1)],o={},np=LO().np||'boss';
   v.L.split(' ').forEach((p,i)=>{const [b,r]=p.split('|');
-    o[SLOTS[i]]=[b,...r].map(c=>{const t=CODE[c];return (t==='pvp'||t==='boss')?np:t})});return o}
+    o[SLOTS[i]]=[b,...r].map(c=>{const t=CODE[c];return (t==='pvp'||t==='boss')?np:t})});return o}   // 12-12：「_」= 胚不管（防御套的刀枪胚）
 function wantOf(vi){const v=sc().vars[Math.min(vi==null?curVarSafe():vi,sc().vars.length-1)];
   if(v.want){const w={...v.want},np=LO().np||'boss';
     if(np==='boss'&&w.pvp){w.boss=w.pvp;delete w.pvp}return w}
-  const L=layoutOf(vi),w={};Object.values(L).flat().forEach(t=>w[t]=(w[t]||0)+1);return w}
+  const L=layoutOf(vi),w={};Object.values(L).flat().forEach(t=>{if(t&&t!=='none')w[t]=(w[t]||0)+1});return w}
 function deadTypes(){const s=sc(),np=LO().np||'boss',d=new Set(['none']);
   /* 别系属攻平时没人要，所以默认算废；但配装里真写了 O（国际服混合流）就不能再当废词条 */
   let wo=0;try{wo=(wantOf()||{}).outer||0}catch(e){LOGE(e)}
@@ -1295,6 +1298,7 @@ const okTypes=vi=>{const v=sc().vars[Math.min(vi==null?curVarSafe():vi,sc().vars
    所以「完美」= 胚对 + 这部位要的神力齐 + 其余律全是这套要的词条；
    「完美[转]」= 只有一条律不对，而且它在能转的位置、转得出这套缺的词条。
    满配长相降成参考：只用来挑「转成什么」时优先补它那格写的词条。 */
+const DEFT=new Set(['hp','def','yu','ti']);
 function idealMatch(it,vi){
   /* v198 方案A：满配长相照旧当底，但「稀少词条」（不是神力、全套 ≤3 条：精准/势/会意…）不绑部位 ——
      这件带了满配长相这格没写的稀少词条，可以顶掉这格的任何一条非神力词条，
@@ -1324,7 +1328,7 @@ function idealMatch(it,vi){
   extra.slice().forEach(pos=>{const t=af[pos];if(!scarce(t))return;
     if(!miss.some(x=>!isSp(x)))return;
     if(after(t)>Wc[t]){overPos.push(pos);return}
-    const m=miss.findIndex(x=>!isSp(x)&&!tight[x]);if(m<0)return;
+    const m=miss.findIndex(x=>!isSp(x)&&!tight[x]&&!DEFT.has(x));if(m<0)return;   // 12-12：防御套的气血 / 外防 / 御 / 体是重点，稀少词条顶不掉
     swaps.push({pos,t,for:miss[m]});miss.splice(m,1);extra.splice(extra.indexOf(pos),1)});
   /* v255（你定 2A）：互换的另一半 —— 这件缺的稀少词条别件已经带了（全套够数），这件多带的那条全套也不超量 → 一样算完美件 */
   extra.slice().forEach(pos=>{const t=af[pos];if(t==='none'||isSp(t)||!(Wc[t]>0)||scarce(t)&&overPos.includes(pos))return;
@@ -1488,7 +1492,10 @@ function fitCascade(it,after,freeFrom){const p=P(),tabs=loList(),wt=wornTabs(it.
     const g=setGain(lk,me.slot,it);
     /* v301（12-01 你发现：肉坦已有完美环还劝换）：那格穿着的是「完美[转]」且成色比这件高 → 不劝顶掉（补三率那条也不劝）。
        setGain / rateNeed 只比现在的数，完美[转] 转完才是满配，会被少算。纯「完美」件照旧（R10：三率不到线照样劝换） */
-    const keepThere=tr&&tr.star>me.star&&/^完美\[转\]/.test(((asTab(lk,()=>verdictOf(there)))||{}).n||'');
+    const SA=s=>s===2.5?3:s===1.5?2:s;
+    const keepThere=tr&&(tr.star>me.star&&/^完美\[转\]/.test(((asTab(lk,()=>verdictOf(there)))||{}).n||'')
+      /* 12-10 你定：穿着的那件还能转律（x.5★、没承音），转完不比这件差 → 不劝顶掉 */
+      ||tr.star%1===0.5&&!LOCKED(there.st)&&SA(tr.star)>=SA(me.star));
     if(!keepThere){
     if(gainOK(g))return {lk,ln,slot:me.slot,star:me.star,q:me.q,there:tr?there:null,tr,why:'better',g};
     if(!LOCKED(it.st)){const pos=asTab(lk,()=>zlPos(it,curVarSafe())),zb=pos?zlBest(lk,it,pos):null;
@@ -1654,7 +1661,7 @@ function zlPool(k){const e=zlSeen(k);
    之前把它们算成两种词条 → 武器上的无相被误判成废词条；
    而且那两份转律池其实效果完全相同（六件放本系属攻、武器放无相，换算后一样）。
    底层记账全部走规范名 cT()，显示还是按装备上写的那个名字。 */
-const SAMEAS={wxMax:'selfMax',wxMin:'selfMin'};
+const SAMEAS={wxMax:'selfMax',wxMin:'selfMin',qishu:'qishuAll'};   // 12-14 你定：单体奇术、全奇术直接互为替代
 /* 流派可声明 same:{selfMax:'jin'}：该流派里这两种词条算同级（鸣金虹：劲 = 本系属攻） */
 /* 首领增伤 / 玩家增效 占同一个槽，神力开出哪个不可控 —— 验货一律当成同一条，按这套存档的取向记账（用户 2026-11-10） */
 const npNow=()=>{try{return (typeof LO==='function'&&LO()&&LO().np)||'boss'}catch(e){return 'boss'}};
@@ -1870,11 +1877,11 @@ function fullSim(o){
       vi=sh.vars.length-1;pushed=true}
     if(!sh.vars[vi])return null;
     p.school=o.sid;p.lo=p.lo||{};
-    p.lo.__sim={vn:sh.vars[vi].n,v:vi,np:o.np||'pvp',
+    p.lo.__sim={vn:sh.vars[vi].n,v:vi,np:o.np||'boss',
       sets:{a:(o.sets&&o.sets.a)||'none',d:(o.sets&&o.sets.d)||'none',b:(o.sets&&o.sets.b)||'none'},
       setN:o.setN?JSON.parse(JSON.stringify(o.setN)):{},xf:(o.xf||['','','','']).slice(),wx:(o.wx||['','']).slice(),w13:[false,false],equip:{}};
     p.active='__sim';
-    delete idealCache[sh.id+'|'+vi+'|'+(o.np||'pvp')];
+    delete idealCache[sh.id+'|'+vi+'|'+(o.np||'boss')];
     simClr();                       // calcPanel 的缓存键是 pid|存档|武库|VEQ，两次模拟键一样会直接返回上一次的 → 先清掉
     const tier=String(lvData().tier||100);
     const st=o.cy?(tier==='100'?'cy':'cy'+tier):tier;          // 承音满 = 该阶满值 × 0.94
@@ -2132,8 +2139,7 @@ function xsAdvice(it){
    没有替代品的时候叫人扔掉是错的建议。那种情况叫「过渡件」。 */
 function verdictOf(it){const v=verdictOf0(it);if(!v)return v;
   const np=npNow(),other=np==='pvp'?'boss':'pvp';
-  if((it.slot==='tui'||it.slot==='shou')&&it.affixes.some((a,i)=>i>0&&a&&a.t===other))
-    return {...v,why:(v.why&&v.why!=='和满配长相一模一样'?v.why+'；':'')+'神力开的是'+TN(other)+'，照样算对；开到'+TN(np)+'的再比较'};
+  /* 12-12 你定：首领增伤 / 玩家增效直接互为替代，不再提示「开到另一种的再比较」 */
   return v}
 function verdictOf0(it){
   /* 一张卡只回答一句：完美件 / 等转律 / 合格件 / 合格件·【流派·小流派】 / 过渡件 / 扔
@@ -2273,8 +2279,11 @@ const TIERCAP=Object.fromEntries(Object.keys(TIER).map(k=>[k,TIER[k]*(CYUP[k]?CY
 function wOfT(t,isPei,vi,slot){
   if(!t||t==='none')return 0;
   const W=wantOf(vi),OK=okTypes(vi);
+  if(t==='boss'||t==='pvp')t=W.boss?'boss':W.pvp?'pvp':t;      // 12-12 你定：首领增伤、玩家增效直接互为替代
+  if(t==='qishu'||t==='qishuAll')t=W.qishuAll?'qishuAll':W.qishu?'qishu':t;   // 12-14 你定：单体奇术、全奇术直接互为替代
   if(isPei){
     if(slot&&ATKSLOT.has(slot)){const w0=(idealOf(vi==null?curVarSafe():vi)[slot]||[])[0];      // v256：刀枪环佩的胚只认满配那条大外 / 小外
+      if(w0==='none')return 5;                                   // 12-12 你定：防御套的刀枪胚不管词条，开到什么都算对
       if(cT(t)!==cT(w0||'none')&&atkPeiForced(slot,w0,t,W))return 0;if(w0&&cT(t)===cT(w0))return 5}      // v288：刀枪的势 / 敏胚放宽
     return W[t]?5:(OK.has(t)?1:0)}
   if(!W[t])return OK.has(t)?1:0;
@@ -2402,15 +2411,25 @@ function libAdvice(it){
 function slotRow(x,vi){const g=gradeOf(x,vi);if(!g||!g.star)return null;const s=g.star;
   const left=s>=2.5?0:s>=1.5?1:2,sa=s===2.5?3:s===1.5?2:s,zl=(s===2.5||s===1.5);
   let pos=null,to=null;if(zl){const im=idealMatch(x,vi),q=qcOf(x,vi);
-    if(s===2.5&&im&&im.one){pos=im.one.pos;to=im.one.to}else if(q&&q.I&&q.I.pos!=null&&q.fixTo&&q.fixTo.length){pos=q.I.pos;to=q.fixTo[0]}}
+    if(s===2.5&&im&&im.one){pos=im.one.pos;to=im.one.to;
+      /* 12-06 你定：转律位完美的件（胚 + 3 条都要、剩 1 个转律位）转成什么按全套缺口挑（zlBest 按整套毕业率），不按这格模板 */
+      try{const zb=zlBusy?null:zlBest(P().active,x,pos);if(zb&&zb.t)to=zb.t}catch(e){}}else if(q&&q.I&&q.I.pos!=null&&q.fixTo&&q.fixTo.length){pos=q.I.pos;to=q.fixTo[0]}
+    /* 12-06：上面两条都没给出位置的 2.5★ 件，照装备库「适合哪套」那套（zlPos + zlBest）补上，不让这种件漏推 */
+    if(s===2.5&&pos==null&&!zlBusy&&!LOCKED(x.st)){try{const p2=zlPos(x,vi),zb=p2?zlBest(P().active,x,p2):null;if(zb&&zb.t){pos=p2;to=zb.t}}catch(e){}}}
   return {x,star:s,left,sa,zl,pos,to,q:qOf(x,vi)}}
 function slotBest(k){const vi=curVarSafe(),me=P().active,cur=byId((LO().equip||{})[k]);
   const rows=itemsOf(k).map(x=>slotRow(x,vi)).filter(Boolean);
   const curR=cur?rows.find(r=>r.x.id===cur.id)||null:null;
-  const ok=rows.filter(r=>r.left<=1&&(!r.zl||(r.pos!=null&&!wornTabs(r.x.id).some(t=>t!==me))));
+  /* 12-06 你定：身上穿的带这套要的神力（胫/腕首领、环/佩全武、刀/枪武学增伤、冠/胸奇术），没神力的件不推，
+     除非穿的差太多 = 那件转完至少高一整颗星（2★ 对 1★、3★ 对 2★） */
+  const W=wantC(vi),god=x=>!!x&&x.affixes.some(a=>isSp(a.t)&&(W[cT(a.t)]||0)>0);
+  const keepGod=!!curR&&god(cur);
+  const ok=rows.filter(r=>r.left<=1&&(!r.zl||(r.pos!=null&&!wornTabs(r.x.id).some(t=>t!==me)))&&(!keepGod||r.x.id===cur.id||god(r.x)||r.sa>=curR.sa+1));
   ok.sort((a,b)=>a.left-b.left||b.sa-a.sa||(a.zl?1:0)-(b.zl?1:0)||b.q-a.q);
   const best=ok[0]||null;
-  const better=!!best&&(!curR||best.x.id!==curR.x.id&&(best.left<curR.left||best.left===curR.left&&(best.sa>curR.sa||best.sa===curR.sa&&!best.zl&&best.q>curR.q+0.02)));
+  /* 12-10 你定：穿着的这件自己还能转律、转完不比仓库那件差（星数 ≥）→ 不劝换仓库那件，先转穿着的 */
+  const curCan=!!curR&&curR.zl&&curR.pos!=null;
+  const better=!!best&&(!curR||best.x.id!==curR.x.id&&!(curCan&&best.sa<=curR.sa)&&(best.left<curR.left||best.left===curR.left&&(best.sa>curR.sa||best.sa===curR.sa&&!best.zl&&best.q>curR.q+0.02)));
   return {best,cur:curR,better,none:!best}}
 function slotBestTxt(k){const B=slotBest(k),b=B.best;
   if(B.none)return B.cur&&B.cur.left<=1?'':'库里没有转一次律后最多 1 条废的，先穿着这件，继续刷';
@@ -2667,6 +2686,7 @@ function cwHTML(st){const sum=cwSum(st.want),W=st.want;
     <div class="cwTop">
       <label class="cwC"><span>名字</span><input id="cwName" class="cwN" value="${esc(st.n||'')}" placeholder="起个名字，存档就叫这个"></label>
       ${st.inline?`<label class="cwC"><span>起点</span><select data-cwbase="1" title="换起点 = 条数换成那个小流派的满配（再自己改）">${cwBaseOpts(st)}</select></label>`:`<span class="hint">起点「${esc(st.base)}」</span>`}
+      <label class="cwC"><span>神力按</span><select data-cwnp="1" title="首领增伤和玩家增效占同一个槽：选这套按哪个算（12-06 起默认首领）"><option value="boss"${(st.np||'boss')==='boss'?' selected':''}>首领增伤</option><option value="pvp"${st.np==='pvp'?' selected':''}>玩家增效</option></select></label>
       <span class="cwSum${sum===40?' ok':''}">合计 ${sum} / 40</span></div>
     <div class="cwQ"><span>快速输入</span><input id="cwQuick" value="${esc(txt)}" placeholder="大外12 劲10 会心6 主武学1 …"><button class="mini" id="cwParse">套用</button></div>
     <table class="cwT">${rows}</table>
@@ -2675,7 +2695,7 @@ function cwHTML(st){const sum=cwSum(st.want),W=st.want;
 /* 简单计算：把这份配比铺成 8 件原装满值的装备，走一遍 calcPanel（同「满配实算」）。属攻 = 本属 + 无相（和游戏面板「属性攻击」一样合在一起） */
 function cwCalc(st){const sum=cwSum(st.want);if(!sum)return '<div class="hint">还没填条数</div>';
   const ms=memoSt;memoSt=null;let r;
-  try{r=fullSim({sid:st.sid,want:{...st.want},np:'pvp',cy:false,xf:(st.xf||['','','','']).slice(),sets:{...(st.sets||{a:'none',d:'none',b:'none'})},wx:(st.wx||['','']).slice()})}
+  try{r=fullSim({sid:st.sid,want:{...st.want},np:st.np||'boss',cy:false,xf:(st.xf||['','','','']).slice(),sets:{...(st.sets||{a:'none',d:'none',b:'none'})},wx:(st.wx||['','']).slice()})}
   catch(e){LOGE(e,'简单计算');return '<div class="warn">算的时候出错了：'+esc(e&&e.message||String(e))+'</div>'}finally{memoSt=ms}
   if(!r)return '<div class="hint">算不出来</div>';
   const R0=r.R,Y=r.Y,pr=r.pr,f0=x=>fmt(x||0,0),f1=x=>fmt(x||0,1),sy=asSchool(st.sid,()=>SYS[sc().sys]);
@@ -2693,6 +2713,7 @@ function cwErr(st){const sum=cwSum(st.want);if(sum!==40)return '合计要正好 
 document.addEventListener('change',e=>{if(!CWE)return;const el=e.target;if(!el.closest||!el.closest('#'+CWE.box))return;
   if(el.id==='cwName'){CWE.n=el.value.trim();return}
   if(el.dataset&&el.dataset.cwbase){const nm=cwQ('#cwName');if(nm)CWE.n=nm.value.trim();CWE.base=el.value;CWE.want=cwBaseWant(CWE.sid,el.value);CWE.msg='条数换成「'+esc(el.value)+'」的满配了，接着改就行（保存后才生效）';cwDraw();return}
+  if(el.dataset&&el.dataset.cwnp){CWE.np=el.value==='pvp'?'pvp':'boss';CWE.msg='神力改按'+(CWE.np==='pvp'?'玩家增效':'首领增伤')+'算（保存后才生效）';cwDraw();return}
   if(el.dataset&&el.dataset.cwxf!=null){CWE.xf[+el.dataset.cwxf]=el.value;cwDraw();return}
   if(el.dataset&&el.dataset.cwwx!=null){CWE.wx[+el.dataset.cwwx]=el.value;cwDraw();return}
   if(el.dataset&&el.dataset.cww){const n=Math.max(0,Math.round(+el.value||0));if(n)CWE.want[el.dataset.cww]=n;else delete CWE.want[el.dataset.cww];CWE.msg='';cwDraw()}});
@@ -2713,7 +2734,7 @@ function cwOpenEdit(){{const nb=$('loNewBox');if(nb.style.display!=='none'){nb.s
   if(curVar()<0){$('cwEdHost').innerHTML='<div class="hint" style="color:var(--bad)">这套记的小流派不属于现在的流派，改不了配比</div>';return}
   CWE=L.cw?{box:'cwEdBody',inline:1,key,sid,base:L.cw.base,n:L.cw.n,orig:L.cw.n,origKey:P().active,want:{...L.cw.want},edit:true}
           :{box:'cwEdBody',inline:1,key,sid,base:curV().n,n:'',orig:null,origKey:P().active,want:cwBaseWant(sid,curV().n),edit:true};
-  CWE.want0=wantSig(CWE.want);
+  CWE.np=L.np||'boss';CWE.want0=wantSig(CWE.want);
   $('cwEdHost').innerHTML=`<div class="hint">名字写什么，存档就改成什么；装备、心法、套装都留着。${L.cw?'':'这套现在照「'+esc(curV().n)+'」的满配。'}</div>`
     +`<div id="cwEdBody"></div><div class="row" style="gap:8px;margin-top:8px"><button class="p" id="cwEdOk">保存</button><button id="cwEdNo">算了</button></div>`;
   cwDraw();
@@ -2721,7 +2742,7 @@ function cwOpenEdit(){{const nb=$('loNewBox');if(nb.style.display!=='none'){nb.s
   $('cwEdOk').onclick=()=>{const nm=cwQ('#cwName');if(nm)CWE.n=nm.value.trim();
     const er=cwErr(CWE);if(er){CWE.msg='<b style="color:var(--bad)">'+esc(er)+'</b>';cwDraw();return}
     const p=P(),L=LO(),wasCw=!!L.cw,old=p.active,key=(L.sch?L.sch+'|':'')+CWE.n;
-    L.cw={n:CWE.n,base:CWE.base,want:{...CWE.want}};L.vn=CWE.n;
+    L.cw={n:CWE.n,base:CWE.base,want:{...CWE.want}};L.vn=CWE.n;L.np=CWE.np||'boss';
     if(key!==old){p.lo[key]=L;delete p.lo[old];p.active=key;
       if(Array.isArray(p.loOrd))p.loOrd=p.loOrd.map(k=>k===old?key:k);p.loHid=p.loHid||{};if(!wasCw)p.loHid[old]=1;if(p.loHid[key])delete p.loHid[key]}
     CWE=null;cwClose();render()}}
@@ -2740,7 +2761,7 @@ let FSCY=false;   // v294：头部「全套承音满」勾选（原「这套满�
 const wantSig=w=>JSON.stringify(Object.keys(w||{}).filter(k=>+w[k]).sort().map(k=>[k,+w[k]]));
 function loSimple(){const L=LO(),dr=!!(CWE&&CWE.inline&&CWE.key===D.pid+'|'+P().active&&wantSig(CWE.want)!==CWE.want0);
   if(curVar()<0)return null;
-  const o={sid:sc().id,np:L.np||'pvp',cy:FSCY,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx:loWx().wx.slice()};
+  const o={sid:sc().id,np:(CWE&&CWE.inline&&CWE.key===D.pid+'|'+P().active&&CWE.np)||L.np||'boss',cy:FSCY,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx:loWx().wx.slice()};
   if(dr)o.want={...CWE.want};else o.vi=curVarSafe();
   const ms=memoSt;memoSt=null;try{return {r:fullSim(o),dr,sum:dr?cwSum(CWE.want):40}}finally{memoSt=ms}}
 /* v283（11-27 你说「最终会心会意率让人看了心酸」）：主 / 副武学里有嗟夫刀法（陌刀）时，另写蓄力技的会心会意率。
@@ -2876,7 +2897,7 @@ function setSum(){const el=$('setSum');if(!el)return;
   el.innerHTML=`<b>${esc(w)}</b> · ${esc(xf)} · ${esc([A,tx('setD'),tx('setBow')].filter(Boolean).join(' · ')||'没选套装')}`}
 /* 这套满配能到什么程度：用这套存档现在的心法、套装、弓、武学；勾「全套承音满」= 每条满值 × 94% */
 function fsHTML(){const L=LO(),ms=memoSt;memoSt=null;let r;
-  try{r=fullSim({sid:sc().id,vi:curVarSafe(),np:L.np||'pvp',cy:FSCY,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx:loWx().wx.slice()})}
+  try{r=fullSim({sid:sc().id,vi:curVarSafe(),np:L.np||'boss',cy:FSCY,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx:loWx().wx.slice()})}
   catch(e){LOGE(e,'满配');return `<div class="warn">算的时候出错了：${esc(e&&e.message||String(e))}</div>`}finally{memoSt=ms}
   return simTable(r,'心法 / 套装 / 弓 / 武学用这套存档现在选的。')}
 function fsBox(){const FSOPEN=uiOpen('fs');return `<details id="fsLab" class="plansub" data-ui="fs"${FSOPEN?' open':''}><summary>和毕业面板逐项比 <span class="hint">（上面这行的每一项）</span></summary><div id="fsBody">${FSOPEN?fsHTML():''}</div></details>`}
@@ -3070,8 +3091,8 @@ const WXR={13:{five:280,bx:327.38,bxM:654.76,atk:[98,196]},14:{five:300,bx:351.1
 const QQFIX=false;
 const QQREG=[['qinghe','清河',8,16,1500,12,1],['kaifeng','开封',16,24,2400,16,1],['hexi','河西',8,16,1650,10,1],['bujianshan','不见山',8,16,2100,8,1],
  ['huanggong','皇宫',4,8,500,4,1],['qingzhou','青州',4,8,500,4,1],
- ['huanggong2','皇宫（二）·国服',13.2,13.2,0,0,0],['jiazhong','夹钟下·国服',13.2,13.2,0,0,0],['ruibin','蕤宾上·国服',13.2,26.4,0,0,0],
- ['jiangnan','江南·国服',24,36,0,0,0],['hangzhouxi','杭州西·国服',12,12,0,0,0],['hangzhou','杭州全·国服',13.2,26.4,0,0,0]];
+ /* 12-06 你定：删掉「皇宫（二）/ 夹钟下 / 蕤宾上 / 杭州全」4 行 —— 那是国服通用天赋的升档（13.2×4 = SOLO.tal 19/21/22/24 级的增量），不是蹊跷，留着勾上会重复算 */
+ ['jiangnan','江南·国服',24,36,0,0,0],['hangzhouxi','杭州西·国服',12,12,0,0,0]];
 const LEVELS=[...Object.keys(SOLO).map(k=>({lv:+k,n:SOLO[k].n,col:'L'+k,closed:false}))];
 const curLv=()=>soloOf(P());
 const lvData=()=>SOLO[curLv()]||SOLO[18];
@@ -3142,7 +3163,7 @@ const XFLV={'移经易武':{selfMax:[39.8,42.9,46.3,49.9,53.9,57.7,61.9,66.4,71.
  '困兽心经':{hp:[2663,2872,3099,3344,3608,3869,4150,4450,4773]},
  '心弥泥鱼':{minA:[70.1,75.6,81.6,88,95,101.8,109.2,117.1,125.6]},
  '归燕经':{hp:[2663,2872,3099,3344,3608,3869,4150,4450,4773]},
- '大卷微身':{selfMin:[14.7,15.9,17.1,18.5,19.9,21.4,22.9,24.6,26.4],selfMax:[29.5,31.7,34.3,36.9,39.9,42.8,45.9,49.2,52.8]},
+ '大卷微身':{selfMin:[13.3,14.3,15.4,16.7,17.9,19.3,20.7,22.1,23.7],selfMax:[26.5,28.5,30.8,33.3,35.9,38.5,41.3,44.3,47.5]},   /* 12-06 你的 19 级卡面 15.4~30.8（片雲表 25 级 23.7~47.5）：和千山法同一档，不是寸草心那档 */
  '燎原星火':{minA:[23.3,25.2,27.2,29.3,31.7,33.9,36.4,39,41.9],maxA:[46.7,50.4,54.4,58.7,63.3,67.9,72.8,78,83.7]},
  '燎原踏':{minA:[23.3,25.2,27.2,29.3,31.7,33.9,36.4,39,41.9],maxA:[46.7,50.4,54.4,58.7,63.3,67.9,72.8,78,83.7]},
  '生龙活虎':{hp:[2367,2553,2755,2973,3207,3439,3689,3955,4242]},
@@ -3503,7 +3524,7 @@ function subTgt(){const t={...(tg()||{})},miss=['acc','intent'].filter(k=>!hasT(
   const key=[D.pid,sc().id,vi,LVK(),JSON.stringify(L.xf||[]),JSON.stringify(L.sets||{}),JSON.stringify(L.setN||{}),JSON.stringify(wx),JSON.stringify(wantOf(vi))].join('|');
   let Y=subTMemo[key];
   if(Y===undefined){if(subTBusy)return {t,lent:[]};subTBusy=true;const ms=memoSt;memoSt=null;
-    try{const r=fullSim({sid:sc().id,vi,np:L.np||'pvp',cy:false,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx});Y=r&&r.Y||null}
+    try{const r=fullSim({sid:sc().id,vi,np:L.np||'boss',cy:false,xf:(L.xf||['','','','']).slice(),sets:{...(L.sets||{})},setN:L.setN||{},wx});Y=r&&r.Y||null}
     catch(e){Y=null}finally{memoSt=ms;subTBusy=false}
     subTMemo[key]=Y}
   if(!Y)return {t,lent:[]};
@@ -3759,10 +3780,13 @@ function qcBlock(n,vi,isAct,sid){
       const pAlt=(ARM.includes(sl)&&!(pei==='jin'&&tight[cT('jin')]))
         ?PEIPOOL[sl].filter(t=>cT(t)!==cT(pei)&&(Wc[cT(t)]||0)>0&&['acc','crit'].includes(cT(t))):[];
       const sp=lv.filter(t=>isSp(t));
-      const fixed=lv.filter(t=>!isSp(t)&&(Wc[cT(t)]||0)>3);
-      const flexN=lv.filter(t=>!isSp(t)&&(Wc[cT(t)]||0)<=3).length;
+      /* 12-12 你定：少于 8 条、又不是零容错的词条，放哪件都行（看全套总数）；但「能换的」只列这件转律转得出来的（或满配本来就放这件的） */
+      const isFix=t=>(Wc[cT(t)]||0)>=8||!!tight[cT(t)];
+      const fixed=lv.filter(t=>!isSp(t)&&isFix(t));
+      const flexN=lv.filter(t=>!isSp(t)&&!isFix(t)).length;
       const fixedC=new Set(fixed.map(cT));
-      let flex=ALLWANT.filter(t=>!fixedC.has(t)&&!(isW&&t==='selfMax'));
+      const lay0=lv.filter(t=>!isSp(t)&&!isFix(t)).map(cT),canZl=t=>[...pool].some(x=>cT(x)===t);
+      let flex=ALLWANT.filter(t=>!fixedC.has(t)&&!isFix(t)&&(canZl(t)||lay0.includes(t))).map(t=>isW&&t==='selfMax'?'wxMax':t);   // 武器上的属攻是最大无相（≡ 本系属攻）
       const lay=lv.filter(t=>!isSp(t)&&!fixedC.has(cT(t))).map(cT);
       flex.sort((a,b)=>(lay.includes(b)-lay.includes(a))||((ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99));
       const hard=[...new Set(lv.filter(t=>!pool.has(t)))],easy=[...new Set(lv.filter(t=>pool.has(t)))];
@@ -3819,7 +3843,7 @@ function qcBlock(n,vi,isAct,sid){
     return `<div class="qcb ${isAct?'on':''}"><div class="qch">${esc(n)}`
       +(isAct?'<span class="chip ok">当前</span>':'')
       +(sid?`<span class="chip b">别的流派${SCH[sid].sys===sc().sys?' · 同系，装备可以直接换过去':' · 不同系，只有不带属攻的防具能换'}</span>`:'')+`</div>
-      <table class="qct"><tr><th>部位</th><th>胚（改不了）</th><th>神力（绑部位）</th><th>要的词条：固定的 ，能换的（放哪件都行）</th><th></th><th>你库里的件</th></tr>${rows}</table><p class="hint" style="margin:4px 0 0">颜色看「你库里的件」里第一件合格的（优先穿着的）：<span class="tg h">绿＝已经有</span> · <span class="tg z">橙＝转律位（还能转）</span> · <span class="tg lk">紫＝转律位（已承音，锁死）</span> · <span class="tg n">灰＝没有</span>；没合格件就全是白的。</p>${acct}${how}</div>`}
+      <table class="qct"><tr><th>部位</th><th>胚（改不了）</th><th>神力（绑部位）</th><th>要的词条：固定的 ，能换的（少于 8 条，这件转律转得出来）</th><th></th><th>你库里的件</th></tr>${rows}</table><p class="hint" style="margin:4px 0 0">颜色看「你库里的件」里第一件合格的（优先穿着的）：<span class="tg h">绿＝已经有</span> · <span class="tg z">橙＝转律位（还能转）</span> · <span class="tg lk">紫＝转律位（已承音，锁死）</span> · <span class="tg n">灰＝没有</span>；没合格件就全是白的。</p>${acct}${how}</div>`}
 /* 转律池录入的界面 v242 删了（#22）；D.pools 以前录过的照旧读（userPool），现在库里是空的 */
 const SYSN={lieshi:'裂石',mingjin:'鸣金',pozhu:'破竹',qiansi:'牵丝'};
 
@@ -3956,7 +3980,7 @@ function mxRows(){const out=[];
   SCHOOLS.forEach(s2=>s2.vars.forEach((v,vi)=>{if(v.cwOwn)return;   // v279：存档自己定的配比不进矩阵
     const w={};
     if(v.want)Object.entries(v.want).forEach(([k,n])=>w[k]=n);
-    else if(v.L)v.L.split(' ').forEach(q=>{const [b,r]=q.split('|');[b,...r].forEach(c=>{const t=CODE[c];if(t)w[t]=(w[t]||0)+1})});
+    else if(v.L)v.L.split(' ').forEach(q=>{const [b,r]=q.split('|');[b,...r].forEach(c=>{const t=CODE[c];if(t&&t!=='none')w[t]=(w[t]||0)+1})});
     const c={};
     Object.entries(w).forEach(([k,n])=>{if(!n)return;
       if(k==='pvp'||k==='boss')c.god=(c.god||0)+n;
@@ -3993,7 +4017,7 @@ function mxUsed(){const u=new Set();
    吃满武学天赋本系上限（裂石/破竹/牵丝看最小、鸣金看最大）→ 通用，否则属攻 */
 function varWk(s,v){const LV=lvData(),WR=wrOf(),mj=s.sys==='mingjin',st=String(LV.tier),k=mj?'selfMax':'selfMin',wk=mj?'wxMax':'wxMin',li=curLv()-17;
   const W={};if(v.want)Object.entries(v.want).forEach(([t,n])=>W[t]=n);
-  else if(v.L)v.L.split(' ').forEach(q=>{const [b,r]=q.split('|');[b,...r].forEach(c=>{const t=CODE[c];if(t)W[t]=(W[t]||0)+1})});
+  else if(v.L)v.L.split(' ').forEach(q=>{const [b,r]=q.split('|');[b,...r].forEach(c=>{const t=CODE[c];if(t&&t!=='none')W[t]=(W[t]||0)+1})});
   const n=(W[k]||0)+(W[wk]||0),eqV=n*capOf(k,st);
   let xf=0;(v.xf||[]).forEach(x=>{const T=XFT[x];if(!T||!T.lv||!T.lv.add.includes(k))return;if(T.lv.sy&&T.lv.sy!==SYS[s.sys]&&T.lv.sy!=='无相')return;
     const V=(XFLV[x]||{})[k];if(V&&V[li]!=null)xf+=V[li]});
@@ -4610,7 +4634,7 @@ function impVarRank(res){const s=sc(),T=tierOfLv(LVK()),xf=(res.xf||[]).filter(B
   const top=out.length?out[0].score:0;out.forEach(o=>o.top=o.score===top);return out}
 /* 方案 3a 用在导入预览：按这次导入的 8 件、心法、套装、弓、武学，借一个临时存档推武库（看完就删，不存） */
 function impWkGuess(res,vn){const p=P(),sch=sc().id||p.school||'lsw',key=sch+'|__imp',oa=p.active;p.lo=p.lo||{};
-  p.lo[key]={sch,vn,v:0,np:'pvp',sets:{a:SETKEY[res.sets.a]||'none',d:SETKEY[res.sets.d]||'none',b:BOWKEY[res.sets.b]||'none'},
+  p.lo[key]={sch,vn,v:0,np:'boss',sets:{a:SETKEY[res.sets.a]||'none',d:SETKEY[res.sets.d]||'none',b:BOWKEY[res.sets.b]||'none'},
     xf:(res.xf||[]).slice(0,4),wx:(res.wx||[]).filter(Boolean).length===2?res.wx.slice():(WXSCH[sch]||['','']).slice(),w13:[false,false],equip:{}};
   p.active=key;const eq={__k:'imp'+Math.random()};res.pieces.filter(x=>x.on).forEach(x=>{eq[x.slot]={...x,id:'_imp_'+x.slot}});
   const clr=()=>Object.keys(calcCache).forEach(k=>delete calcCache[k]);
@@ -5263,7 +5287,7 @@ let saveT=null,last='';
 /* 老存档的 key 是 tank/atk/s3/s4，重新按小流派名字归档；重名的留装备多的那个 */
 /* 改名迁移（2026-11-05）：牵丝霖的「输出」「奶妈」条数完全相同，合并成「奶妈·浣花」。
    旧存档里叫这两个名字的，改成新名字；两个都有就留穿得多的那个。 */
-const VNREN={qsl:{'输出':'奶妈·浣花','奶妈':'奶妈·浣花'}};
+const VNREN={qsl:{'输出':'纯奶','奶妈':'纯奶','奶妈·浣花':'纯奶'}};
 function migrateRename(){Object.values(D.profiles||{}).forEach(p=>{
   const lo=p.lo||{},out={},ren={},cnt=L=>Object.keys((L&&L.equip)||{}).length;
   Object.entries(lo).forEach(([k,L])=>{
@@ -5785,7 +5809,7 @@ $('refVar').onchange=e=>{D.opt.refVar=+e.target.value;render()};
 /* 顶部「流派」只换参考面板，不改角色、不动存档（用户 2026-11-03） */
 $('school').onchange=e=>{D.opt.refSch=e.target.value;D.opt.refVar=null;render()};
 $('np').onchange=e=>{LO().np=e.target.value;render()};
-$('npBtn').onclick=()=>{LO().np=(LO().np||'boss')==='boss'?'pvp':'boss';render()};
+$('npBtn').onclick=()=>{LO().np=(LO().np||'boss')==='boss'?'pvp':'boss';render()};   /* 12-06：按钮藏起来了，切换搬到自定义词条配比 */
 document.addEventListener('change',e=>{const q=e.target.closest('[data-solo]');if(!q)return;P().solo=+q.value;P().soloBy='user';D.opt.refVar=null;render()});
 $('basePanel').addEventListener('change',e=>{const qc=e.target.closest('[data-qqc]');if(qc&&qqDraft){qqDraft[qc.dataset.qqc]=qc.checked;drawBase();return}
   const q=e.target.closest('[data-calc]');if(!q)return;
@@ -5861,14 +5885,14 @@ $('loNew').onclick=()=>{const f=$('loNewBox');
   const cwInit=()=>{if(!$('lnCw').checked){CWE=null;$('cwNewBody').innerHTML='';return}
     const sid=$('lnSch').value,vn=$('lnVar').value;if(!vn)return;
     const own=sid===(P().school||'lsw'),L0=newLo(own?vn:sid+'|'+vn);
-    CWE={box:'cwNewBody',sid,base:vn,n:'',orig:null,origKey:null,want:cwBaseWant(sid,vn),xf:(L0.xf||['','','','']).slice(),wx:(L0.wx||['','']).slice(),sets:{...L0.sets}};cwDraw()};
+    CWE={box:'cwNewBody',sid,base:vn,n:'',orig:null,origKey:null,want:cwBaseWant(sid,vn),xf:(L0.xf||['','','','']).slice(),wx:(L0.wx||['','']).slice(),sets:{...L0.sets},np:'boss'};cwDraw()};
   fill();$('lnSch').onchange=()=>{fill();cwInit()};$('lnVar').onchange=cwInit;$('lnCw').onchange=cwInit;
   $('lnNo').onclick=()=>{f.style.display='none';f.innerHTML='';CWE=null};
   $('lnOk').onclick=()=>{const sid=$('lnSch').value,vn=$('lnVar').value;if(!vn)return;
     if($('lnCw').checked&&CWE){const nm=cwQ('#cwName');if(nm)CWE.n=nm.value.trim();CWE.sid=sid;
       const er=cwErr(CWE);if(er){CWE.msg='<b style="color:var(--bad)">'+esc(er)+'</b>';cwDraw();return}
       const p=P(),own=sid===(p.school||'lsw'),key=own?CWE.n:sid+'|'+CWE.n,L=newLo(own?vn:sid+'|'+vn);
-      L.vn=CWE.n;L.cw={n:CWE.n,base:vn,want:{...CWE.want}};L.xf=CWE.xf.slice();L.wx=CWE.wx.slice();L.sets={...CWE.sets};p.lo=p.lo||{};p.lo[key]=L;if(p.loHid)delete p.loHid[key];
+      L.vn=CWE.n;L.np=CWE.np||'boss';L.cw={n:CWE.n,base:vn,want:{...CWE.want}};L.xf=CWE.xf.slice();L.wx=CWE.wx.slice();L.sets={...CWE.sets};p.lo=p.lo||{};p.lo[key]=L;if(p.loHid)delete p.loHid[key];
       p.active=key;D.opt.refSch=null;D.opt.refVar=null;f.style.display='none';f.innerHTML='';CWE=null;render();return}
     const p=P(),key=sid===(p.school||'lsw')?vn:sid+'|'+vn;
     if(p.loHid)delete p.loHid[key];
